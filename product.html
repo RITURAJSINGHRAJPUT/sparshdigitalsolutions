@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Sparsh Digital Solutions</title>
+    <meta name="description"
+        content="Discover the Sparsh NFC Business Card. The last business card you will ever need.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .product-card {
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .features-list li i {
+            color: var(--secondary);
+            width: 20px;
+            height: 20px;
+        }
+
+        @media (max-width: 968px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="Images/logo.png" alt="Sparsh Digital Solutions">
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="product.html" class="nav-link active">Products</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link btn-primary">Contact Us</a>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu">
+        <div class="mobile-nav-links">
+            <a href="index.html" class="mobile-link">Home</a>
+            <a href="services.html" class="mobile-link">Services</a>
+            <a href="product.html" class="mobile-link active">Products</a>
+            <a href="about.html" class="mobile-link">About</a>
+            <a href="contact.html" class="mobile-link btn-primary">Contact Us</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Product Categories -->
+        <section class="container" style="padding: 8rem 0 4rem;">
+            <h1 class="animate-fade-up"
+                style="text-align: center; margin-bottom: 4rem; font-size: 3.5rem; font-family: var(--font-heading);">
+                Our <span class="gradient-text">NFC Smart Cards</span></h1>
+
+            <div class="product-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+
+                <!-- PVC Card -->
+                <div class="glass product-card animate-fade-up"
+                    style="padding: 2rem; border-radius: 20px; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1rem; font-family: var(--font-heading);">PVC NFC Card
+                    </h3>
+                    <span
+                        style="color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; display: block;">Standard
+                        Edition</span>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Affordable, durable, customizable smart
+                        card for students, startups, creators & professionals.</p>
+                    <ul class="features-list" style="margin-bottom: auto;">
+                        <li><i data-lucide="check-circle"></i> High-quality PVC material</li>
+                        <li><i data-lucide="check-circle"></i> Full custom design</li>
+                        <li><i data-lucide="check-circle"></i> Tap-to-share contact details</li>
+                        <li><i data-lucide="check-circle"></i> QR included</li>
+                        <li><i data-lucide="check-circle"></i> Long-lasting print</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary"
+                        style="margin-top: 2rem; width: 100%; justify-content: center;">Buy PVC NFC Card</a>
+                </div>
+
+                <!-- Metal Card -->
+                <div class="glass product-card animate-fade-up delay-100"
+                    style="padding: 2rem; border-radius: 20px; display: flex; flex-direction: column; border-color: var(--primary);">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1rem; font-family: var(--font-heading);">Metal NFC Card
+                    </h3>
+                    <span
+                        style="color: var(--secondary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; display: block;">Premium
+                        Edition</span>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">A luxury-style NFC card for high-end
+                        professionals, CEOs, influencers & premium brands.</p>
+                    <ul class="features-list" style="margin-bottom: auto;">
+                        <li><i data-lucide="check-circle"></i> Stainless steel / matte metal finish</li>
+                        <li><i data-lucide="check-circle"></i> Laser engraving option</li>
+                        <li><i data-lucide="check-circle"></i> Premium visuals</li>
+                        <li><i data-lucide="check-circle"></i> Instant NFC sharing</li>
+                        <li><i data-lucide="check-circle"></i> Highly durable</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary"
+                        style="margin-top: 2rem; width: 100%; justify-content: center;">Buy Metal NFC Card</a>
+                </div>
+
+                <!-- Enterprise Card -->
+                <div class="glass product-card animate-fade-up delay-200"
+                    style="padding: 2rem; border-radius: 20px; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1rem; font-family: var(--font-heading);">Team /
+                        Enterprise</h3>
+                    <span
+                        style="color: var(--accent); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; display: block;">Bulk
+                        Order</span>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Perfect for corporate teams, events, staff
+                        IDs, hotels, sales teams & organizations.</p>
+                    <ul class="features-list" style="margin-bottom: auto;">
+                        <li><i data-lucide="check-circle"></i> Unified design for all team members</li>
+                        <li><i data-lucide="check-circle"></i> Dedicated admin dashboard (optional)</li>
+                        <li><i data-lucide="check-circle"></i> Bulk order discount</li>
+                        <li><i data-lucide="check-circle"></i> Corporate customizations</li>
+                        <li><i data-lucide="check-circle"></i> QR + NFC smart integration</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-secondary"
+                        style="margin-top: 2rem; width: 100%; justify-content: center;">Request Bulk Pricing</a>
+                </div>
+
+                <!-- POS App -->
+                <div class="glass product-card animate-fade-up delay-300"
+                    style="padding: 2rem; border-radius: 20px; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1rem; font-family: var(--font-heading);">POS App</h3>
+                    <span
+                        style="color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; display: block;">Business
+                        Solution</span>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Streamline your sales with our smart Point
+                        of Sale application. Manage inventory, sales, and customers effortlessly.</p>
+                    <ul class="features-list" style="margin-bottom: auto;">
+                        <li><i data-lucide="check-circle"></i> Real-time Inventory Management</li>
+                        <li><i data-lucide="check-circle"></i> Sales Analytics & Reporting</li>
+                        <li><i data-lucide="check-circle"></i> Multi-store Support</li>
+                        <li><i data-lucide="check-circle"></i> Secure Payment Integration</li>
+                        <li><i data-lucide="check-circle"></i> User-friendly Interface</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary"
+                        style="margin-top: 2rem; width: 100%; justify-content: center;">Get POS App</a>
+                </div>
+
+                <!-- Eco Track -->
+                <div class="glass product-card animate-fade-up delay-300"
+                    style="padding: 2rem; border-radius: 20px; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1rem; font-family: var(--font-heading);">Eco Track</h3>
+                    <span
+                        style="color: var(--secondary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; display: block;">Logistics
+                        Solution</span>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Advanced tracking for cold storage
+                        containers. Monitor temperature and location in real-time.</p>
+                    <ul class="features-list" style="margin-bottom: auto;">
+                        <li><i data-lucide="check-circle"></i> GPS Location Tracking</li>
+                        <li><i data-lucide="check-circle"></i> Real-time Temperature Monitoring</li>
+                        <li><i data-lucide="check-circle"></i> Alert Notifications</li>
+                        <li><i data-lucide="check-circle"></i> Data Logging & History</li>
+                        <li><i data-lucide="check-circle"></i> Mobile App Integration</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary"
+                        style="margin-top: 2rem; width: 100%; justify-content: center;">Get Eco Track</a>
+                </div>
+
+                <!-- AgriIOT -->
+                <div class="glass product-card animate-fade-up delay-300"
+                    style="padding: 2rem; border-radius: 20px; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1rem; font-family: var(--font-heading);">AgriIOT</h3>
+                    <span
+                        style="color: var(--accent); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; display: block;">Smart
+                        Agriculture</span>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">IoT solutions for modern agriculture.
+                        Automate irrigation, monitor soil health, and increase yield.</p>
+                    <ul class="features-list" style="margin-bottom: auto;">
+                        <li><i data-lucide="check-circle"></i> Soil Moisture Sensors</li>
+                        <li><i data-lucide="check-circle"></i> Automated Irrigation Control</li>
+                        <li><i data-lucide="check-circle"></i> Weather Monitoring</li>
+                        <li><i data-lucide="check-circle"></i> Crop Health Analysis</li>
+                        <li><i data-lucide="check-circle"></i> Remote Management App</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary"
+                        style="margin-top: 2rem; width: 100%; justify-content: center;">Get AgriIOT</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><img src="Images/logo.png" alt="Sparsh Digital Solutions"></a>
+                <p>Revolutionizing networking with smart digital solutions.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <a href="product.html">NFC Cards</a>
+                <a href="#">Digital Profiles</a>
+                <a href="#">Enterprise</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2025 Sparsh Digital Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
