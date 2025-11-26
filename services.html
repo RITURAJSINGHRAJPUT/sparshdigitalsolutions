@@ -34,6 +34,9 @@
             transition: var(--transition);
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
         }
 
         .service-card:hover {
@@ -63,6 +66,7 @@
         .service-card p {
             color: var(--text-muted);
             margin-bottom: 1.5rem;
+            flex-grow: 1;
         }
 
         .service-link {
@@ -72,11 +76,6 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-        }
-
-        .page-header {
-            padding: 8rem 0 4rem;
-            text-align: center;
         }
 
         .page-header h1 {
@@ -90,6 +89,30 @@
             max-width: 600px;
             margin: 0 auto;
             font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 7rem 0 3rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.4rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+
+            .services-grid {
+                gap: 1.5rem;
+                margin-top: 2.5rem;
+            }
+
+            .service-card {
+                padding: 1.75rem;
+            }
         }
     </style>
 </head>
@@ -133,8 +156,8 @@
         <!-- Page Header -->
         <section class="page-header">
             <div class="container">
-                <h1 class="animate-fade-up">Our <span class="gradient-text">Expertise</span></h1>
-                <p class="animate-fade-up delay-100">Comprehensive digital solutions tailored to elevate your business
+                <h1>Our <span class="gradient-text">Expertise</span></h1>
+                <p>Comprehensive digital solutions tailored to elevate your business
                     in the modern era.</p>
             </div>
         </section>
@@ -144,7 +167,7 @@
             <div class="container">
                 <div class="services-grid">
                     <!-- Service 1: Web Development -->
-                    <div class="service-card glass animate-fade-up delay-200">
+                    <div class="service-card glass">
                         <div class="service-icon">
                             <i data-lucide="globe"></i>
                         </div>
@@ -156,7 +179,7 @@
                     </div>
 
                     <!-- Service 2: App Development -->
-                    <div class="service-card glass animate-fade-up delay-200">
+                    <div class="service-card glass">
                         <div class="service-icon">
                             <i data-lucide="smartphone"></i>
                         </div>
@@ -168,18 +191,18 @@
                     </div>
 
                     <!-- Service 3: Digital Marketing -->
-                    <div class="service-card glass animate-fade-up delay-300">
+                    <div class="service-card glass">
                         <div class="service-icon">
                             <i data-lucide="bar-chart-2"></i>
                         </div>
                         <h3>Digital Marketing</h3>
                         <p>Data-driven strategies to boost your online presence, SEO ranking, and brand visibility.</p>
-                        <a href="contact.html" class="service-link">Grow Now <i data-lucide="arrow-right"
-                                size="16"></i></a>
+                        <a href="contact.html" class="btn btn-primary"
+                            style="width: 100%; justify-content: center;">Grow Now</a>
                     </div>
 
                     <!-- Service 4: UI/UX Design -->
-                    <div class="service-card glass animate-fade-up delay-300">
+                    <div class="service-card glass">
                         <div class="service-icon">
                             <i data-lucide="palette"></i>
                         </div>
@@ -190,7 +213,7 @@
                     </div>
 
                     <!-- Service 5: Graphics Designing -->
-                    <div class="service-card glass animate-fade-up delay-300">
+                    <div class="service-card glass">
                         <div class="service-icon">
                             <i data-lucide="pen-tool"></i>
                         </div>
@@ -216,7 +239,7 @@
                 <h4>Company</h4>
                 <a href="about.html">About Us</a>
                 <a href="services.html">Services</a>
-                <a href="contact.html">Contact</a>
+                <a href="contact.html">Contact Us</a>
             </div>
             <div class="footer-col">
                 <h4>Products</h4>
