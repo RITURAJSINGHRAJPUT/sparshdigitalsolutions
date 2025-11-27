@@ -55,6 +55,7 @@ const DEFAULT_DATA = {
                 'Long-lasting print'
             ],
             category: 'NFC Cards',
+            image: 'https://via.placeholder.com/300x200?text=PVC+NFC+Card',
             link: 'contact.html',
             linkText: 'Buy PVC NFC Card',
             btnClass: 'btn-primary'
@@ -72,6 +73,7 @@ const DEFAULT_DATA = {
                 'Highly durable'
             ],
             category: 'NFC Cards',
+            image: 'https://via.placeholder.com/300x200?text=Metal+NFC+Card',
             link: 'contact.html',
             linkText: 'Buy Metal NFC Card',
             btnClass: 'btn-primary'
@@ -89,6 +91,7 @@ const DEFAULT_DATA = {
                 'QR + NFC smart integration'
             ],
             category: 'NFC Cards',
+            image: 'https://via.placeholder.com/300x200?text=Team+Enterprise',
             link: 'contact.html',
             linkText: 'Request Bulk Pricing',
             btnClass: 'btn-secondary'
@@ -106,6 +109,7 @@ const DEFAULT_DATA = {
                 'User-friendly Interface'
             ],
             category: 'Software',
+            image: 'https://via.placeholder.com/300x200?text=POS+App',
             link: 'contact.html',
             linkText: 'Get POS App',
             btnClass: 'btn-primary'
@@ -123,6 +127,7 @@ const DEFAULT_DATA = {
                 'Mobile App Integration'
             ],
             category: 'Software',
+            image: 'https://via.placeholder.com/300x200?text=Eco+Track',
             link: 'contact.html',
             linkText: 'Get Eco Track',
             btnClass: 'btn-primary'
@@ -140,6 +145,7 @@ const DEFAULT_DATA = {
                 'Remote Management App'
             ],
             category: 'IoT',
+            image: 'https://via.placeholder.com/300x200?text=AgriIOT',
             link: 'contact.html',
             linkText: 'Get AgriIOT',
             btnClass: 'btn-primary'
@@ -209,7 +215,7 @@ class DataStore {
     updateItem(collection, id, updates) {
         const data = this.getData();
         if (!data[collection]) return null;
-        
+
         const index = data[collection].findIndex(item => item.id === id);
         if (index !== -1) {
             data[collection][index] = { ...data[collection][index], ...updates };
@@ -222,10 +228,10 @@ class DataStore {
     deleteItem(collection, id) {
         const data = this.getData();
         if (!data[collection]) return false;
-        
+
         const initialLength = data[collection].length;
         data[collection] = data[collection].filter(item => item.id !== id);
-        
+
         if (data[collection].length !== initialLength) {
             this.saveData(data);
             return true;
@@ -235,3 +241,4 @@ class DataStore {
 }
 
 const dataStore = new DataStore();
+window.dataStore = dataStore;

@@ -1,39 +1,63 @@
-// Admin Dashboard Logic
+import { auth } from './firebase-config.js';
+import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-// Check authentication
-function checkAuth() {
-    const isLoggedIn = localStorage.getItem('admin_logged_in');
+// Check authentication state
+onAuthStateChanged(auth, (user) => {
     const isLoginPage = window.location.pathname.includes('login.html');
 
-    if (!isLoggedIn && !isLoginPage) {
-        window.location.href = 'login.html';
-    } else if (isLoggedIn && isLoginPage) {
-        window.location.href = 'dashboard.html';
+    if (user) {
+        // User is signed in
+        if (isLoginPage) {
+            window.location.href = 'dashboard.html';
+        }
+    } else {
+        // User is signed out
+        if (!isLoginPage) {
+            window.location.href = 'login.html';
+        }
     }
-}
+});
 
 // Login Handler
 if (document.getElementById('loginForm')) {
     document.getElementById('loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const username = document.getElementById('username').value;
+        const email = document.getElementById('username').value; // Using username field for email
         const password = document.getElementById('password').value;
+        const submitBtn = e.target.querySelector('button[type="submit"]');
 
-        // Mock Authentication (Replace with real backend in production)
-        if (username === 'admin' && password === 'admin123') {
-            localStorage.setItem('admin_logged_in', 'true');
-            window.location.href = 'dashboard.html';
-        } else {
-            alert('Invalid credentials!');
-        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Logging in...';
+
+        signInWithEmailAndPassword(auth, email, password)
+            .then((userCredential) => {
+                // Signed in 
+                const user = userCredential.user;
+                console.log("Logged in as:", user.email);
+                window.location.href = 'dashboard.html';
+            })
+            .catch((error) => {
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                console.error("Login error:", errorCode, errorMessage);
+                alert('Login failed: ' + errorMessage);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Login';
+            });
     });
 }
 
 // Logout Handler
 if (document.getElementById('logoutBtn')) {
     document.getElementById('logoutBtn').addEventListener('click', () => {
-        localStorage.removeItem('admin_logged_in');
-        window.location.href = 'login.html';
+        signOut(auth).then(() => {
+            // Sign-out successful.
+            window.location.href = 'login.html';
+        }).catch((error) => {
+            // An error happened.
+            console.error("Logout error:", error);
+            alert('Logout failed: ' + error.message);
+        });
     });
 }
 
@@ -54,6 +78,7 @@ const SCHEMAS = {
         { name: 'description', label: 'Description', type: 'textarea' },
         { name: 'category', label: 'Category', type: 'select', options: ['NFC Cards', 'Software', 'IoT'] },
         { name: 'features', label: 'Features (comma separated)', type: 'textarea' },
+        { name: 'image', label: 'Image URL', type: 'text' },
         { name: 'link', label: 'Link URL', type: 'text' },
         { name: 'linkText', label: 'Button Text', type: 'text' }
     ],
@@ -135,6 +160,8 @@ function renderContent() {
     lucide.createIcons();
 }
 
+const dataStore = window.dataStore;
+
 function openModal(item = null) {
     const modal = document.getElementById('itemModal');
     const form = document.getElementById('itemForm');
@@ -191,6 +218,7 @@ function closeModal() {
     document.getElementById('itemModal').classList.remove('active');
     editingId = null;
 }
+window.closeModal = closeModal;
 
 window.editItem = function (id) {
     const item = dataStore.getItems(currentTab).find(i => i.id === id);
@@ -231,6 +259,5 @@ window.saveItem = function () {
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
-    checkAuth();
     initDashboard();
 });
