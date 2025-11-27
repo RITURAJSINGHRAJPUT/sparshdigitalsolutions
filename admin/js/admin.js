@@ -258,6 +258,8 @@ window.saveItem = function () {
 };
 
 // Initialize
-document.addEventListener('DOMContentLoaded', () => {
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDashboard);
+} else {
     initDashboard();
-});
+}
