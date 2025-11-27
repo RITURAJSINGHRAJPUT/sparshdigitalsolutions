@@ -131,8 +131,9 @@
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="services.html" class="nav-link active">Services</a>
                 <a href="product.html" class="nav-link">Products</a>
+                <a href="success-stories.html" class="nav-link">Success Stories</a>
                 <a href="about.html" class="nav-link">About</a>
-                <a href="contact.html" class="nav-link btn-primary">Contact Us</a>
+                <a href="contact.html" class="btn btn-primary btn-pulse">Contact Us</a>
             </div>
 
             <button class="mobile-menu-btn" aria-label="Toggle Menu">
@@ -147,8 +148,9 @@
             <a href="index.html" class="mobile-link">Home</a>
             <a href="services.html" class="mobile-link active">Services</a>
             <a href="product.html" class="mobile-link">Products</a>
+            <a href="success-stories.html" class="mobile-link">Success Stories</a>
             <a href="about.html" class="mobile-link">About</a>
-            <a href="contact.html" class="mobile-link btn-primary">Contact Us</a>
+            <a href="contact.html" class="mobile-link btn btn-primary btn-pulse">Contact Us</a>
         </div>
     </div>
 
@@ -157,72 +159,15 @@
         <section class="page-header">
             <div class="container">
                 <h1>Our <span class="gradient-text">Expertise</span></h1>
-                <p>Comprehensive digital solutions tailored to elevate your business
-                    in the modern era.</p>
+                <p>Comprehensive digital solutions tailored to elevate your business in the modern era.</p>
             </div>
         </section>
 
         <!-- Services Grid -->
         <section class="services-section" style="padding-bottom: 6rem;">
             <div class="container">
-                <div class="services-grid">
-                    <!-- Service 1: Web Development -->
-                    <div class="service-card glass">
-                        <div class="service-icon">
-                            <i data-lucide="globe"></i>
-                        </div>
-                        <h3>Web Development</h3>
-                        <p>Custom, high-performance websites built with modern technologies like React, Next.js, and
-                            Tailwind CSS.</p>
-                        <a href="web-projects.html" class="btn btn-primary"
-                            style="width: 100%; justify-content: center;">View Projects</a>
-                    </div>
-
-                    <!-- Service 2: App Development -->
-                    <div class="service-card glass">
-                        <div class="service-icon">
-                            <i data-lucide="smartphone"></i>
-                        </div>
-                        <h3>App Development</h3>
-                        <p>Native and cross-platform mobile applications that deliver seamless user experiences on iOS
-                            and Android.</p>
-                        <a href="app-projects.html" class="btn btn-primary"
-                            style="width: 100%; justify-content: center;">View Projects</a>
-                    </div>
-
-                    <!-- Service 3: Digital Marketing -->
-                    <div class="service-card glass">
-                        <div class="service-icon">
-                            <i data-lucide="bar-chart-2"></i>
-                        </div>
-                        <h3>Digital Marketing</h3>
-                        <p>Data-driven strategies to boost your online presence, SEO ranking, and brand visibility.</p>
-                        <a href="contact.html" class="btn btn-primary"
-                            style="width: 100%; justify-content: center;">Grow Now</a>
-                    </div>
-
-                    <!-- Service 4: UI/UX Design -->
-                    <div class="service-card glass">
-                        <div class="service-icon">
-                            <i data-lucide="palette"></i>
-                        </div>
-                        <h3>UI/UX Design</h3>
-                        <p>Intuitive and stunning designs that prioritize user experience and brand identity.</p>
-                        <a href="uiux-projects.html" class="btn btn-primary"
-                            style="width: 100%; justify-content: center;">View Projects</a>
-                    </div>
-
-                    <!-- Service 5: Graphics Designing -->
-                    <div class="service-card glass">
-                        <div class="service-icon">
-                            <i data-lucide="pen-tool"></i>
-                        </div>
-                        <h3>Graphics Designing</h3>
-                        <p>We craft creative visuals that build your brand identity. Logo, Posters, Social Media
-                            Creatives, and more.</p>
-                        <a href="graphics-projects.html" class="btn btn-primary"
-                            style="width: 100%; justify-content: center;">View Projects</a>
-                    </div>
+                <div class="services-grid" id="services-grid">
+                    <!-- Services will be populated here -->
                 </div>
             </div>
         </section>
@@ -261,9 +206,26 @@
         </div>
     </footer>
 
+    <script src="js/data-store.js"></script>
     <script src="js/main.js"></script>
     <script>
-        lucide.createIcons();
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('services-grid');
+            const services = dataStore.getItems('services');
+
+            grid.innerHTML = services.map(service => `
+                <div class="service-card glass">
+                    <div class="service-icon">
+                        <i data-lucide="${service.icon}"></i>
+                    </div>
+                    <h3>${service.title}</h3>
+                    <p>${service.description}</p>
+                    <a href="${service.link}" class="btn btn-primary" style="width: 100%; justify-content: center;">View Details</a>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        });
     </script>
 </body>
 

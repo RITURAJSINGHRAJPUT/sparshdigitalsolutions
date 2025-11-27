@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories | Sparsh Digital Solutions</title>
+    <meta name="description"
+        content="Read our client success stories and see how Sparsh Digital Solutions helps businesses grow.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .story-card {
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .story-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .story-client {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .story-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .story-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: #111;
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-main);
+        }
+
+        .modal-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal-images img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .modal-images {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="Images/logo.png" alt="Sparsh Digital Solutions">
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="product.html" class="nav-link">Products</a>
+                <a href="success-stories.html" class="nav-link active">Success Stories</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="btn btn-primary btn-pulse">Contact Us</a>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu">
+        <div class="mobile-nav-links">
+            <a href="index.html" class="mobile-link">Home</a>
+            <a href="services.html" class="mobile-link">Services</a>
+            <a href="product.html" class="mobile-link">Products</a>
+            <a href="success-stories.html" class="mobile-link active">Success Stories</a>
+            <a href="about.html" class="mobile-link">About</a>
+            <a href="contact.html" class="mobile-link btn btn-primary btn-pulse">Contact Us</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Client <span class="gradient-text">Success Stories</span></h1>
+                <p>Real results, real growth. See how we've helped businesses transform their digital presence.</p>
+            </div>
+        </section>
+
+        <!-- Stories Grid -->
+        <section class="section-padding" style="padding-bottom: 6rem;">
+            <div class="container">
+                <div id="stories-grid" class="services-grid">
+                    <!-- Stories will be populated here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Story Modal -->
+    <div id="story-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i data-lucide="x"></i>
+            </button>
+            <div id="modal-body">
+                <!-- Modal content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><img src="Images/logo.png" alt="Sparsh Digital Solutions"></a>
+                <p>Revolutionizing networking with smart digital solutions.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <a href="product.html">NFC Cards</a>
+                <a href="#">Digital Profiles</a>
+                <a href="#">Enterprise</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2025 Sparsh Digital Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/data-store.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Render Stories
+        document.addEventListener('DOMContentLoaded', () => {
+            const storiesGrid = document.getElementById('stories-grid');
+            const stories = dataStore.getItems('successStories');
+
+            if (stories.length === 0) {
+                storiesGrid.innerHTML = '<p class="text-center" style="grid-column: 1/-1; color: var(--text-muted);">No stories found.</p>';
+                return;
+            }
+
+            storiesGrid.innerHTML = stories.map(story => `
+                <div class="service-card glass story-card">
+                    <img src="${story.afterImage || 'https://via.placeholder.com/400x300?text=Success+Story'}" alt="${story.title}" class="story-image">
+                    <div class="story-content">
+                        <div class="story-meta">
+                            <span class="story-client">${story.clientName}</span>
+                            <span>${new Date(story.date).toLocaleDateString()}</span>
+                        </div>
+                        <h3>${story.title}</h3>
+                        <p>${story.description}</p>
+                        <button onclick="openStory('${story.id}')" class="btn btn-primary" style="width: 100%; justify-content: center;">Read Full Story</button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        });
+
+        // Modal Logic
+        function openStory(id) {
+            const story = dataStore.getItems('successStories').find(s => s.id === id);
+            if (!story) return;
+
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <h2 style="font-family: var(--font-heading); font-size: 2rem; margin-bottom: 0.5rem;">${story.title}</h2>
+                <p style="color: var(--primary); margin-bottom: 2rem;">Client: ${story.clientName} | Date: ${new Date(story.date).toLocaleDateString()}</p>
+                
+                <div class="modal-images">
+                    <div>
+                        <p style="margin-bottom: 0.5rem; color: var(--text-muted);">Before</p>
+                        <img src="${story.beforeImage}" alt="Before">
+                    </div>
+                    <div>
+                        <p style="margin-bottom: 0.5rem; color: var(--text-muted);">After</p>
+                        <img src="${story.afterImage}" alt="After">
+                    </div>
+                </div>
+
+                <div style="color: var(--text-muted); line-height: 1.6;">
+                    ${story.fullStory}
+                </div>
+            `;
+
+            document.getElementById('story-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeModal() {
+            document.getElementById('story-modal').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('story-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'story-modal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+
+</html>
