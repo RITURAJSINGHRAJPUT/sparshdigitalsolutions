@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Sparsh Digital Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+        }
+
+        .profile-container {
+            padding: 8rem 0 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .profile-info h1 {
+            font-family: var(--font-heading);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info p {
+            color: var(--text-muted);
+        }
+
+        .orders-section h2 {
+            font-family: var(--font-heading);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+
+        .order-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .order-card:hover {
+            border-color: var(--primary);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .order-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .status-pending {
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .status-processing {
+            color: #00bfff;
+            background: rgba(0, 191, 255, 0.1);
+        }
+
+        .status-completed {
+            color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+        }
+
+        .order-items {
+            margin-bottom: 1rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        <h1 id="profile-name">Loading...</h1><p id="profile-email">...</p><p id="profile-phone" style="margin-top: 0.5rem; font-size: 0.9rem;"><i data-lucide="phone"
+
+        style="width: 14px; display: inline-block; vertical-align: middle;"></i><span id="phone-text">...</span></p></div></div><div class="orders-section animate-fade-up delay-100"><h2>Order History</h2><div id="orders-list"><p style="text-align: center; color: var(--text-muted);">Loading orders...</p></div></div></main><script type="module">import {
+            auth,
+            db
+        }
+
+        from './js/firebase-config.js';
+
+        import {
+            onAuthStateChanged
+        }
+
+        from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+        import {
+            doc,
+            getDoc
+        }
+
+        from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        import {
+            getUserOrders,
+            logoutUser
+        }
+
+        from './js/user-auth.js';
+
+        onAuthStateChanged(auth, async (user)=> {
+                if (user) {
+
+                    // Fetch User Details from Firestore
+                    try {
+                        const userDoc=await getDoc(doc(db, "users", user.uid));
+
+                        if (userDoc.exists()) {
+                            const userData=userDoc.data();
+                            document.getElementById('profile-name').textContent=userData.name || user.displayName || 'User';
+                            document.getElementById('profile-email').textContent=userData.email || user.email;
+                            document.getElementById('phone-text').textContent=userData.phone || 'N/A';
+                            document.getElementById('profile-avatar').textContent=(userData.name || user.email)[0].toUpperCase();
+                        }
+
+                        else {
+                            document.getElementById('profile-name').textContent=user.displayName || 'User';
+                            document.getElementById('profile-email').textContent=user.email;
+                        }
+
+                        // Fetch Orders
+                        const orders=await getUserOrders(user.uid);
+                        renderOrders(orders);
+
+                    }
+
+                    catch (error) {
+                        console.error("Error fetching profile:", error);
+                    }
+                }
+
+                else {
+                    window.location.href='login.html';
+                }
+            });
+
+        function renderOrders(orders) {
+            const container=document.getElementById('orders-list');
+
+            if (orders.length===0) {
+                container.innerHTML='<p style="text-align: center; color: var(--text-muted);">No orders found.</p>';
+                return;
+            }
+
+            container.innerHTML=orders.map(order=> ` <div class="order-card" > <div class="order-header" > <div> <span style="display: block; font-weight: 600; color: var(--text-main);" >Order #$ {
+                    order.id.slice(0, 8)
+                }
+
+                </span> <span style="font-size: 0.85rem; color: var(--text-muted);" >$ {
+                    new Date(order.createdAt).toLocaleDateString()
+                }
+
+                </span> </div> <span class="order-status status-${order.status.toLowerCase()}" >$ {
+                    order.status
+                }
+
+                </span> </div> <div class="order-items" > $ {
+                    order.items.map(item=> ` <div class="order-item" > <span>$ {
+                            item.title
+                        }
+
+                        x $ {
+                            item.quantity
+                        }
+
+                        </span> <span>₹$ {
+                            item.price * item.quantity
+                        }
+
+                        </span> </div> `).join('')
+                }
+
+                </div> <div class="order-footer" > <span>Payment: $ {
+                    order.paymentMethod || 'N/A'
+                }
+
+                </span> <span style="color: var(--primary); font-size: 1.1rem;" >Total: ₹$ {
+                    order.totalAmount
+                }
+
+                </span> </div> </div> `).join('');
+
+            lucide.createIcons();
+        }
+
+        </script></body></html>

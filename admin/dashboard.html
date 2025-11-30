@@ -67,84 +67,14 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <!DOCTYPE html>
-                <html lang="en">
+                <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveItem()">Save Changes</button>
+            </div>
+        </div>
+    </div>
 
-                <head>
-                    <meta charset="UTF-8">
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>Dashboard | Sparsh Admin</title>
-                    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
-                        rel="stylesheet">
-                    <script src="https://unpkg.com/lucide@latest"></script>
-                    <link rel="stylesheet" href="css/admin.css">
-                </head>
+    <script src="../js/data-store.js"></script>
+    <script type="module" src="js/admin.js"></script>
+</body>
 
-                <body>
-                    <div class="dashboard-layout">
-                        <!-- Sidebar -->
-                        <aside class="sidebar" id="sidebar">
-                            <div class="sidebar-header">
-                                <img src="../Images/logo.png" alt="Sparsh Digital" style="height: 32px;">
-                            </div>
-                            <nav class="sidebar-nav">
-                                <a class="nav-item active" data-tab="services">
-                                    <i data-lucide="layers"></i> Services
-                                </a>
-                                <a class="nav-item" data-tab="products">
-                                    <i data-lucide="package"></i> Products
-                                </a>
-                                <a class="nav-item" data-tab="successStories">
-                                    <i data-lucide="award"></i> Success Stories
-                                </a>
-                                <a class="nav-item" data-tab="projects">
-                                    <i data-lucide="briefcase"></i> Projects
-                                </a>
-                                <button class="nav-item logout-btn" id="logoutBtn">
-                                    <i data-lucide="log-out"></i> Logout
-                                </button>
-                            </nav>
-                        </aside>
-
-                        <!-- Main Content -->
-                        <main class="main-content">
-                            <div class="page-header">
-                                <h1 class="page-title" id="pageTitle">Services</h1>
-                                <button class="btn btn-primary btn-sm" id="addItemBtn">
-                                    <i data-lucide="plus"></i> Add New
-                                </button>
-                            </div>
-
-                            <!-- Content Grid -->
-                            <div class="content-grid" id="contentGrid">
-                                <!-- Items will be populated here -->
-                            </div>
-                        </main>
-                    </div>
-
-                    <!-- Add/Edit Modal -->
-                    <div class="modal" id="itemModal">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h3 id="modalTitle">Add Item</h3>
-                                <button class="close-btn" onclick="closeModal()">
-                                    <i data-lucide="x"></i>
-                                </button>
-                            </div>
-                            <div class="modal-body">
-                                <form id="itemForm">
-                                    <!-- Form fields will be dynamically generated -->
-                                </form>
-                            </div>
-                            <div class="modal-footer">
-                                <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
-                                <button class="btn btn-primary" onclick="saveItem()">Save Changes</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <script src="../js/data-store.js"></script>
-                    <script type="module" src="js/admin.js"></script>
-                </body>
-
-                </html>
+</html>

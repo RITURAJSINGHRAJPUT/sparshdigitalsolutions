@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Sparsh Digital Solutions</title>
+    <meta name="description" content="Checkout">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .checkout-container {
+            padding: 8rem 0 4rem;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+        }
+
+        .form-section {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(23, 8, 8, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1rem;
+            height: fit-content;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .total-row {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1rem;
+            margin-top: 1rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 968px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="Images/logo.png" alt="Sparsh Digital Solutions">
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="product.html" class="nav-link active">Products</a>
+                <a href="success-stories.html" class="nav-link">Success Stories</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="cart.html" class="nav-link">
+                    <i data-lucide="shopping-cart"></i>
+                </a>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container checkout-container">
+        <h1 class="animate-fade-up" style="margin-bottom: 2rem; font-family: var(--font-heading);">Checkout</h1>
+
+        <div class="checkout-grid animate-fade-up delay-100">
+            <div class="form-section">
+                <h3 style="margin-bottom: 2rem; font-family: var(--font-heading);">Shipping
+                    Details</h3>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Shipping Address</label>
+                        <textarea class="form-input" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ZIP Code</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Payment Method</label>
+                        <select class="form-input" id="payment-method" required>
+                            <option value="" disabled selected>Select Payment Method</option>
+                            <option value="COD">Cash on Delivery (COD)</option>
+                            <option value="UPI">UPI (GPay, PhonePe, Paytm)</option>
+                            <option value="Card">Credit/Debit Card</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; margin-top: 1rem; justify-content: center;">Place
+                        Order</button>
+                </form>
+            </div>
+
+            <div class="order-summary">
+                <h3 style="margin-bottom: 1.5rem; font-family: var(--font-heading);">Order
+                    Summary</h3>
+                <div id="summary-items">
+                    <!-- Items -->
+                </div>
+                <div class="total-row">
+                    <span>Total</span>
+                    <span id="total-price">₹0</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+     <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><img src="Images/logo.png" alt="Sparsh Digital Solutions"></a>
+                <p>Revolutionizing networking with smart digital solutions.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <a href="product.html">NFC Cards</a>
+                <a href="success-stories.html">Success Stories</a>
+                <a href="product-details.html?id=3">Enterprise</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/sparshnfc/" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/sparsh-nfc-60396237a/" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    <a href="https://twitter.com/sparshnfc" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2025 Sparsh Digital Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/data-store.js"></script>
+    <script src="js/main.js"></script>
+    <script type="module">
+        import { checkAuthProtection, saveOrder } from './js/user-auth.js';
+        import { auth } from './js/firebase-config.js';
+
+        checkAuthProtection();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = dataStore.getCart();
+            const summaryContainer = document.getElementById('summary-items');
+            const totalEl = document.getElementById('total-price');
+
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            summaryContainer.innerHTML = cart.map(item => `
+                <div class="summary-item">
+                    <span>${item.title} x ${item.quantity}</span>
+                    <span>₹${item.price * item.quantity}</span>
+                </div>
+            `).join('');
+
+            const totalAmount = dataStore.getCartTotal();
+            totalEl.textContent = `₹${totalAmount}`;
+
+            document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button[type="submit"]');
+                const paymentMethod = document.getElementById('payment-method').value;
+
+                // Gather Shipping Details
+                const shippingDetails = {
+                    name: e.target.querySelector('input[type="text"]').value,
+                    email: e.target.querySelector('input[type="email"]').value,
+                    phone: e.target.querySelector('input[type="tel"]').value,
+                    address: e.target.querySelector('textarea').value,
+                    city: e.target.querySelectorAll('input[type="text"]')[1].value,
+                    zip: e.target.querySelectorAll('input[type="text"]')[2].value
+                };
+
+                btn.disabled = true;
+                btn.textContent = 'Processing...';
+
+                try {
+                    const user = auth.currentUser;
+                    if (!user) throw new Error("User not logged in");
+
+                    const orderData = {
+                        userId: user.uid,
+                        items: cart,
+                        totalAmount: totalAmount,
+                        paymentMethod: paymentMethod,
+                        shippingDetails: shippingDetails,
+                        status: 'Pending'
+                    };
+
+                    await saveOrder(orderData);
+
+                    dataStore.clearCart();
+                    alert('Order placed successfully! Thank you for shopping with us.');
+                    window.location.href = 'profile.html'; // Redirect to profile to see order
+                } catch (error) {
+                    console.error("Order Error:", error);
+                    alert('Failed to place order: ' + error.message);
+                    btn.disabled = false;
+                    btn.textContent = 'Place Order';
+                }
+            });
+
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,5 +1,5 @@
 import { auth } from './firebase-config.js';
-import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 // Check authentication state
 onAuthStateChanged(auth, (user) => {
@@ -19,45 +19,50 @@ onAuthStateChanged(auth, (user) => {
 });
 
 // Login Handler
-if (document.getElementById('loginForm')) {
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const email = document.getElementById('username').value; // Using username field for email
-        const password = document.getElementById('password').value;
-        const submitBtn = e.target.querySelector('button[type="submit"]');
+document.addEventListener('DOMContentLoaded', () => {
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const submitBtn = e.target.querySelector('button[type="submit"]');
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Logging in...';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Logging in...';
 
-        signInWithEmailAndPassword(auth, email, password)
-            .then((userCredential) => {
-                // Signed in 
-                const user = userCredential.user;
-                console.log("Logged in as:", user.email);
-                window.location.href = 'dashboard.html';
-            })
-            .catch((error) => {
-                const errorCode = error.code;
-                const errorMessage = error.message;
-                console.error("Login error:", errorCode, errorMessage);
-                alert('Login failed: ' + errorMessage);
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Login';
-            });
-    });
-}
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    // Signed in 
+                    const user = userCredential.user;
+                    console.log("Logged in as:", user.email);
+                    window.location.href = 'dashboard.html';
+                })
+                .catch((error) => {
+                    const errorCode = error.code;
+                    const errorMessage = error.message;
+                    console.error("Login error:", errorCode, errorMessage);
+                    alert('Login failed: ' + errorMessage);
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Login';
+                });
+        });
+    }
+});
 
 // Logout Handler
 if (document.getElementById('logoutBtn')) {
     document.getElementById('logoutBtn').addEventListener('click', () => {
-        signOut(auth).then(() => {
-            // Sign-out successful.
-            window.location.href = 'login.html';
-        }).catch((error) => {
-            // An error happened.
-            console.error("Logout error:", error);
-            alert('Logout failed: ' + error.message);
-        });
+        if (confirm('Are you sure you want to logout?')) {
+            signOut(auth).then(() => {
+                // Sign-out successful.
+                window.location.href = 'login.html';
+            }).catch((error) => {
+                // An error happened.
+                console.error("Logout error:", error);
+                alert('Logout failed: ' + error.message);
+            });
+        }
     });
 }
 
@@ -104,6 +109,12 @@ const SCHEMAS = {
 function initDashboard() {
     if (!document.getElementById('contentGrid')) return;
 
+    // Check if dataStore is available
+    if (!window.dataStore) {
+        console.error('DataStore not initialized');
+        return;
+    }
+
     // Sidebar Navigation
     document.querySelectorAll('.nav-item[data-tab]').forEach(item => {
         item.addEventListener('click', () => {
@@ -115,9 +126,12 @@ function initDashboard() {
     });
 
     // Add Item Button
-    document.getElementById('addItemBtn').addEventListener('click', () => {
-        openModal();
-    });
+    const addItemBtn = document.getElementById('addItemBtn');
+    if (addItemBtn) {
+        addItemBtn.addEventListener('click', () => {
+            openModal();
+        });
+    }
 
     // Initial Render
     renderContent();
@@ -127,7 +141,9 @@ function initDashboard() {
 function renderContent() {
     const grid = document.getElementById('contentGrid');
     const title = document.getElementById('pageTitle');
-    const items = dataStore.getItems(currentTab);
+
+    if (!window.dataStore) return;
+    const items = window.dataStore.getItems(currentTab);
 
     title.textContent = currentTab.charAt(0).toUpperCase() + currentTab.slice(1).replace(/([A-Z])/g, ' $1');
     grid.innerHTML = '';
@@ -157,10 +173,10 @@ function renderContent() {
         grid.appendChild(card);
     });
 
-    lucide.createIcons();
+    if (window.lucide) {
+        lucide.createIcons();
+    }
 }
-
-const dataStore = window.dataStore;
 
 function openModal(item = null) {
     const modal = document.getElementById('itemModal');
@@ -221,13 +237,15 @@ function closeModal() {
 window.closeModal = closeModal;
 
 window.editItem = function (id) {
-    const item = dataStore.getItems(currentTab).find(i => i.id === id);
+    if (!window.dataStore) return;
+    const item = window.dataStore.getItems(currentTab).find(i => i.id === id);
     if (item) openModal(item);
 };
 
 window.deleteItem = function (id) {
     if (confirm('Are you sure you want to delete this item?')) {
-        dataStore.deleteItem(currentTab, id);
+        if (!window.dataStore) return;
+        window.dataStore.deleteItem(currentTab, id);
         renderContent();
     }
 };
@@ -247,10 +265,12 @@ window.saveItem = function () {
         data[field.name] = value;
     });
 
+    if (!window.dataStore) return;
+
     if (editingId) {
-        dataStore.updateItem(currentTab, editingId, data);
+        window.dataStore.updateItem(currentTab, editingId, data);
     } else {
-        dataStore.addItem(currentTab, data);
+        window.dataStore.addItem(currentTab, data);
     }
 
     closeModal();

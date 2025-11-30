@@ -58,7 +58,8 @@ const DEFAULT_DATA = {
             image: 'Images/5.jpg',
             link: 'contact.html',
             linkText: 'Buy PVC NFC Card',
-            btnClass: 'btn-primary'
+            btnClass: 'btn-primary',
+            price: 499
         },
         {
             id: '2',
@@ -76,7 +77,8 @@ const DEFAULT_DATA = {
             image: 'Images/metal.jpg',
             link: 'contact.html',
             linkText: 'Buy Metal NFC Card',
-            btnClass: 'btn-primary'
+            btnClass: 'btn-primary',
+            price: 1499
         },
         {
             id: '3',
@@ -94,7 +96,8 @@ const DEFAULT_DATA = {
             image: 'Images/team.jpg',
             link: 'contact.html',
             linkText: 'Request Bulk Pricing',
-            btnClass: 'btn-secondary'
+            btnClass: 'btn-secondary',
+            price: 999
         },
         {
             id: '4',
@@ -112,7 +115,8 @@ const DEFAULT_DATA = {
             image: 'Images/1.jpg',
             link: 'contact.html',
             linkText: 'Get POS App',
-            btnClass: 'btn-primary'
+            btnClass: 'btn-primary',
+            price: 4999
         },
         {
             id: '5',
@@ -130,7 +134,8 @@ const DEFAULT_DATA = {
             image: 'Images/3.jpg',
             link: 'contact.html',
             linkText: 'Get Eco Track',
-            btnClass: 'btn-primary'
+            btnClass: 'btn-primary',
+            price: 9999
         },
         {
             id: '6',
@@ -148,32 +153,54 @@ const DEFAULT_DATA = {
             image: 'Images/4.jpg',
             link: 'contact.html',
             linkText: 'Get AgriIOT',
-            btnClass: 'btn-primary'
+            btnClass: 'btn-primary',
+            price: 7999
         }
     ],
     successStories: [
         {
             id: '1',
-            title: 'Digital Transformation for TechStart',
-            description: 'Complete overhaul of digital presence leading to 200% increase in leads.',
-            clientName: 'TechStart Inc.',
-            date: '2023-11-15',
-            fullStory: 'TechStart Inc. approached us with a legacy system that was holding them back. We implemented a modern web architecture...',
-            beforeImage: 'https://via.placeholder.com/400x300?text=Before',
-            afterImage: 'https://via.placeholder.com/400x300?text=After'
+            title: 'Retail Revolution with Smart POS',
+            description: 'Streamlined operations and increased checkout speed by 40% with our custom POS solution.',
+            clientName: 'FreshMart',
+            date: '2024-02-15',
+            fullStory: 'FreshMart was struggling with slow checkout times and inventory discrepancies. We implemented our custom POS App, integrating real-time inventory management and sales analytics. The result was a 40% reduction in checkout time and a 99% accuracy in stock levels, significantly improving customer satisfaction.',
+            beforeImage: 'Images/1.jpg',
+            afterImage: 'Images/1.jpg'
         },
         {
             id: '2',
-            title: 'E-commerce Growth for FashionHub',
-            description: 'Implemented a custom Shopify solution that boosted sales by 150%.',
-            clientName: 'FashionHub',
+            title: 'Logistics Efficiency Boost',
+            description: 'Real-time tracking and temperature monitoring reduced spoilage by 25% for FastTrack Logistics.',
+            clientName: 'FastTrack Logistics',
+            date: '2024-03-10',
+            fullStory: 'FastTrack Logistics faced challenges with spoilage during cold chain transport. By deploying our Eco Track solution, they gained real-time visibility into temperature and location. This proactive monitoring allowed them to prevent spoilage events, reducing losses by 25% within the first quarter.',
+            beforeImage: 'Images/3.jpg',
+            afterImage: 'Images/4.jpg'
+        },
+        {
+            id: '3',
+            title: 'Smart Farming Transformation',
+            description: 'IoT implementation increased crop yield by 30% through precise irrigation control.',
+            clientName: 'GreenAcres',
+            date: '2024-04-05',
+            fullStory: 'GreenAcres wanted to optimize water usage and improve crop health. Our AgriIOT solution provided soil moisture sensors and automated irrigation control. This data-driven approach optimized water usage by 20% and increased overall crop yield by 30%, proving the value of smart agriculture.',
+            beforeImage: 'Images/4.jpg',
+            afterImage: 'Images/3.jpg'
+        },
+        {
+            id: '4',
+            title: 'Corporate Identity Upgrade',
+            description: 'Unified brand identity across 500+ employees using our Enterprise NFC solutions.',
+            clientName: 'TechCorp Global',
             date: '2024-01-20',
-            fullStory: 'FashionHub needed a scalable e-commerce platform. We migrated them to Shopify Plus and customized the theme...',
-            beforeImage: 'https://via.placeholder.com/400x300?text=Before',
-            afterImage: 'https://via.placeholder.com/400x300?text=After'
+            fullStory: 'TechCorp Global needed a modern way to share contact details and maintain brand consistency. We deployed our Team / Enterprise NFC cards for their 500+ staff. The centralized admin dashboard allowed for easy management of profiles, ensuring every employee presented a unified and professional brand image.',
+            beforeImage: 'Images/team.jpg',
+            afterImage: 'Images/team.jpg'
         }
     ],
-    projects: []
+    projects: [],
+    cart: []
 };
 
 class DataStore {
@@ -182,8 +209,37 @@ class DataStore {
     }
 
     init() {
-        if (!localStorage.getItem('sparsh_data')) {
+        let data = JSON.parse(localStorage.getItem('sparsh_data'));
+        if (!data) {
             localStorage.setItem('sparsh_data', JSON.stringify(DEFAULT_DATA));
+        } else {
+            // Force update success stories to ensure new content is visible
+            data.successStories = DEFAULT_DATA.successStories;
+
+            // Merge missing/default product entries so every product has an image and price
+            if (!Array.isArray(data.products)) data.products = [];
+
+            DEFAULT_DATA.products.forEach(defaultProd => {
+                const idx = data.products.findIndex(p => p.id === defaultProd.id);
+                if (idx !== -1) {
+                    const prod = data.products[idx];
+                    // Copy any missing or empty fields from defaults (e.g., image, price)
+                    for (const key in defaultProd) {
+                        if (!(key in prod) || prod[key] === null || prod[key] === undefined || prod[key] === '') {
+                            prod[key] = defaultProd[key];
+                        }
+                    }
+                    data.products[idx] = prod;
+                } else {
+                    // Add any missing product entirely
+                    data.products.push(defaultProd);
+                }
+            });
+
+            // Initialize cart if missing
+            if (!data.cart) data.cart = [];
+
+            localStorage.setItem('sparsh_data', JSON.stringify(data));
         }
     }
 
@@ -237,6 +293,56 @@ class DataStore {
             return true;
         }
         return false;
+    }
+
+    // Cart Methods
+    getCart() {
+        return this.getItems('cart');
+    }
+
+    addToCart(product) {
+        const data = this.getData();
+        if (!data.cart) data.cart = [];
+
+        const existingItemIndex = data.cart.findIndex(item => item.id === product.id);
+        if (existingItemIndex !== -1) {
+            data.cart[existingItemIndex].quantity += 1;
+        } else {
+            data.cart.push({ ...product, quantity: 1 });
+        }
+        this.saveData(data);
+    }
+
+    removeFromCart(productId) {
+        const data = this.getData();
+        if (!data.cart) return;
+        data.cart = data.cart.filter(item => item.id !== productId);
+        this.saveData(data);
+    }
+
+    updateCartQuantity(productId, quantity) {
+        const data = this.getData();
+        if (!data.cart) return;
+        const item = data.cart.find(item => item.id === productId);
+        if (item) {
+            item.quantity = parseInt(quantity);
+            if (item.quantity <= 0) {
+                this.removeFromCart(productId);
+            } else {
+                this.saveData(data);
+            }
+        }
+    }
+
+    getCartTotal() {
+        const cart = this.getCart();
+        return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    }
+
+    clearCart() {
+        const data = this.getData();
+        data.cart = [];
+        this.saveData(data);
     }
 }
 

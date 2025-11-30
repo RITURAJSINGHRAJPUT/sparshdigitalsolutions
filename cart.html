@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Sparsh Digital Solutions</title>
+    <meta name="description" content="Shopping Cart">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cart-container {
+            padding: 8rem 0 4rem;
+        }
+
+        .cart-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .cart-items {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1.5rem;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            align-items: center;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quantity-input {
+            width: 60px;
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .cart-summary {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            height: fit-content;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .total-row {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .cart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="Images/logo.png" alt="Sparsh Digital Solutions">
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="product.html" class="nav-link">Products</a>
+                <a href="success-stories.html" class="nav-link">Success Stories</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="cart.html" class="nav-link active" style="position: relative;">
+                    <i data-lucide="shopping-cart"></i>
+                    <span id="cart-count"
+                        style="position: absolute; top: -5px; right: -10px; background: var(--primary); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; display: none;">0</span>
+                </a>
+                <a href="profile.html" id="nav-profile-link" class="nav-link" style="display: none;">
+                    <i data-lucide="user"></i>
+                </a>
+                <a href="login.html" id="nav-login-link" class="nav-link">Login</a>
+                <button id="nav-logout-btn" class="nav-link"
+                    style="background: none; border: none; cursor: pointer; font-family: inherit; font-size: inherit; display: none;">Logout</button>
+                <a href="contact.html" class="btn btn-primary btn-pulse">Contact Us</a>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu">
+        <div class="mobile-nav-links">
+            <a href="index.html" class="mobile-link">Home</a>
+            <a href="services.html" class="mobile-link">Services</a>
+            <a href="product.html" class="mobile-link">Products</a>
+            <a href="success-stories.html" class="mobile-link">Success Stories</a>
+            <a href="about.html" class="mobile-link">About</a>
+            <a href="contact.html" class="mobile-link btn btn-primary btn-pulse">Contact Us</a>
+        </div>
+    </div>
+
+    <main class="container cart-container">
+        <h1 class="animate-fade-up" style="margin-bottom: 2rem; font-family: var(--font-heading);">Your Cart</h1>
+
+        <div class="cart-grid animate-fade-up delay-100">
+            <div class="cart-items" id="cart-items">
+                <!-- Items will be populated here -->
+                <p style="text-align: center; color: var(--text-muted);">Your cart is empty.</p>
+            </div>
+
+            <div class="cart-summary">
+                <h3 style="margin-bottom: 1.5rem; font-family: var(--font-heading);">Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span id="total">₹0</span>
+                </div>
+                <a href="checkout.html" class="btn btn-primary"
+                    style="width: 100%; margin-top: 2rem; justify-content: center;">Proceed to Checkout</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><img src="Images/logo.png" alt="Sparsh Digital Solutions"></a>
+                <p>Revolutionizing networking with smart digital solutions.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <a href="product.html">NFC Cards</a>
+                <a href="success-stories.html">Success Stories</a>
+                <a href="product-details.html?id=3">Enterprise</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/sparshnfc/" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/sparsh-nfc-60396237a/" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    <a href="https://twitter.com/sparshnfc" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2025 Sparsh Digital Solutions. All rights reserved.</p>
+        </div>
+    </footer>>
+
+    <script src="js/data-store.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+
+            function renderCart() {
+                const cart = dataStore.getCart();
+                const container = document.getElementById('cart-items');
+                const subtotalEl = document.getElementById('subtotal');
+                const totalEl = document.getElementById('total');
+                const cartCountEl = document.getElementById('cart-count');
+
+                // Update badge
+                const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+                if (count > 0) {
+                    cartCountEl.textContent = count;
+                    cartCountEl.style.display = 'block';
+                } else {
+                    cartCountEl.style.display = 'none';
+                }
+
+                if (cart.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 2rem;">Your cart is empty.</p>';
+                    subtotalEl.textContent = '₹0';
+                    totalEl.textContent = '₹0';
+                    return;
+                }
+
+                container.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image || 'https://via.placeholder.com/100'}" alt="${item.title}">
+                        <div class="item-details">
+                            <div class="item-title">${item.title}</div>
+                            <div class="item-price">₹${item.price}</div>
+                        </div>
+                        <div class="item-actions">
+                            <input type="number" min="1" value="${item.quantity}" class="quantity-input" onchange="updateQuantity('${item.id}', this.value)">
+                            <button class="btn btn-sm btn-outline" onclick="removeItem('${item.id}')" style="padding: 0.5rem;"><i data-lucide="trash-2" style="width: 16px; height: 16px;"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+
+                const total = dataStore.getCartTotal();
+                subtotalEl.textContent = `₹${total}`;
+                totalEl.textContent = `₹${total}`;
+
+                lucide.createIcons();
+            }
+
+            window.updateQuantity = (id, qty) => {
+                dataStore.updateCartQuantity(id, qty);
+                renderCart();
+            };
+
+            window.removeItem = (id) => {
+                if (confirm('Remove this item?')) {
+                    dataStore.removeFromCart(id);
+                    renderCart();
+                }
+            };
+        });
+    </script>
+    <script type="module">
+        import './js/user-auth.js';
+    </script>
+</body>
+
+</html>

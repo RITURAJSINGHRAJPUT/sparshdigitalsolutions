@@ -100,6 +100,17 @@
                 <a href="product.html" class="nav-link active">Products</a>
                 <a href="success-stories.html" class="nav-link">Success Stories</a>
                 <a href="about.html" class="nav-link">About</a>
+                <a href="cart.html" class="nav-link" style="position: relative;">
+                    <i data-lucide="shopping-cart"></i>
+                    <span id="cart-count"
+                        style="position: absolute; top: -5px; right: -10px; background: var(--primary); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; display: none;">0</span>
+                </a>
+                <a href="profile.html" id="nav-profile-link" class="nav-link" style="display: none;">
+                    <i data-lucide="user"></i>
+                </a>
+                <a href="login.html" id="nav-login-link" class="nav-link">Login</a>
+                <button id="nav-logout-btn" class="nav-link"
+                    style="background: none; border: none; cursor: pointer; font-family: inherit; font-size: inherit; display: none;">Logout</button>
                 <a href="contact.html" class="btn btn-primary btn-pulse">Contact Us</a>
             </div>
 
@@ -117,6 +128,8 @@
             <a href="product.html" class="mobile-link active">Products</a>
             <a href="success-stories.html" class="mobile-link">Success Stories</a>
             <a href="about.html" class="mobile-link">About</a>
+            <a href="cart.html" class="mobile-link">Cart</a>
+            <a href="login.html" class="mobile-link">Login</a>
             <a href="contact.html" class="mobile-link btn btn-primary btn-pulse">Contact Us</a>
         </div>
     </div>
@@ -146,20 +159,20 @@
                 <h4>Company</h4>
                 <a href="about.html">About Us</a>
                 <a href="services.html">Services</a>
-                <a href="contact.html">Contact Us</a>
+                <a href="contact.html">Contact</a>
             </div>
             <div class="footer-col">
                 <h4>Products</h4>
                 <a href="product.html">NFC Cards</a>
-                <a href="#">Digital Profiles</a>
-                <a href="#">Enterprise</a>
+                <a href="success-stories.html">Success Stories</a>
+                <a href="product-details.html?id=3">Enterprise</a>
             </div>
             <div class="footer-col">
                 <h4>Connect</h4>
                 <div class="social-links">
-                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
-                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="https://www.instagram.com/sparshnfc/" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/sparsh-nfc-60396237a/" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    <a href="https://twitter.com/sparshnfc" aria-label="Twitter"><i data-lucide="twitter"></i></a>
                 </div>
             </div>
         </div>
@@ -175,6 +188,20 @@
             const grid = document.getElementById('product-grid');
             const products = dataStore.getItems('products');
 
+            // Update cart count
+            function updateCartCount() {
+                const cart = dataStore.getCart();
+                const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+                const badge = document.getElementById('cart-count');
+                if (count > 0) {
+                    badge.textContent = count;
+                    badge.style.display = 'block';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+            updateCartCount();
+
             grid.innerHTML = products.map((product, index) => {
                 const delayClass = index > 0 ? `delay-${index * 100}` : '';
                 const featuresHtml = product.features.map(f => `<li><i data-lucide="check-circle"></i> ${f}</li>`).join('');
@@ -189,14 +216,17 @@
                     <ul class="features-list" style="margin-bottom: 2rem;">
                         ${featuresHtml}
                     </ul>
-                    <a href="${product.link}" class="btn ${product.btnClass || 'btn-primary'}"
-                        style="margin-top: auto; width: 100%; justify-content: center;">${product.linkText}</a>
+                    <a href="product-details.html?id=${product.id}" class="btn ${product.btnClass || 'btn-primary'}"
+                        style="margin-top: auto; width: 100%; justify-content: center;">View Details</a>
                 </div>
                 `;
             }).join('');
 
             lucide.createIcons();
         });
+    </script>
+    <script type="module">
+        import './js/user-auth.js';
     </script>
 </body>
 
