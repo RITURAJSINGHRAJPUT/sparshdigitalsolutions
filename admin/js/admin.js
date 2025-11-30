@@ -1,5 +1,6 @@
-import { auth } from './firebase-config.js';
+import { auth, db } from './firebase-config.js';
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { collection, getDocs, query, where, orderBy, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // Check authentication state
 onAuthStateChanged(auth, (user) => {
@@ -103,7 +104,8 @@ const SCHEMAS = {
         { name: 'description', label: 'Description', type: 'textarea' },
         { name: 'tags', label: 'Tags (comma separated)', type: 'text' },
         { name: 'image', label: 'Image URL', type: 'text' }
-    ]
+    ],
+    testimonials: [] // Handled separately
 };
 
 function initDashboard() {
@@ -138,14 +140,25 @@ function initDashboard() {
     checkAuth();
 }
 
-function renderContent() {
+async function renderContent() {
     const grid = document.getElementById('contentGrid');
     const title = document.getElementById('pageTitle');
+    const addItemBtn = document.getElementById('addItemBtn');
+
+    title.textContent = currentTab.charAt(0).toUpperCase() + currentTab.slice(1).replace(/([A-Z])/g, ' $1');
+    grid.innerHTML = '<p>Loading...</p>';
+
+    // Handle Testimonials separately
+    if (currentTab === 'testimonials') {
+        addItemBtn.style.display = 'none'; // Cannot add testimonials manually from admin
+        await renderTestimonials(grid);
+        return;
+    } else {
+        addItemBtn.style.display = 'block';
+    }
 
     if (!window.dataStore) return;
     const items = window.dataStore.getItems(currentTab);
-
-    title.textContent = currentTab.charAt(0).toUpperCase() + currentTab.slice(1).replace(/([A-Z])/g, ' $1');
     grid.innerHTML = '';
 
     items.forEach(item => {
@@ -177,6 +190,67 @@ function renderContent() {
         lucide.createIcons();
     }
 }
+
+async function renderTestimonials(grid) {
+    try {
+        const q = query(
+            collection(db, 'testimonials'),
+            where('status', '==', 'pending'),
+            orderBy('createdAt', 'desc')
+        );
+        const querySnapshot = await getDocs(q);
+
+        grid.innerHTML = '';
+        if (querySnapshot.empty) {
+            grid.innerHTML = '<p>No pending testimonials.</p>';
+            return;
+        }
+
+        querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            const card = document.createElement('div');
+            card.className = 'content-card';
+            card.innerHTML = `
+                <div class="card-body">
+                    <h3 class="card-title">${data.name}</h3>
+                    <p class="card-desc" style="font-size: 0.9rem; color: var(--primary);">${data.role}</p>
+                    <p class="card-desc">"${data.message}"</p>
+                    <div class="stars" style="color: #fbbf24; margin: 0.5rem 0;">${'★'.repeat(data.rating)}</div>
+                    <div class="card-actions">
+                        <button class="btn btn-sm btn-primary" onclick="approveTestimonial('${doc.id}')">Approve</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteTestimonial('${doc.id}')">Delete</button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    } catch (error) {
+        console.error("Error fetching testimonials:", error);
+        grid.innerHTML = `<p style="color:red;">Error loading testimonials: ${error.message}</p>`;
+    }
+}
+
+window.approveTestimonial = async function (id) {
+    if (!confirm('Approve this testimonial?')) return;
+    try {
+        await updateDoc(doc(db, 'testimonials', id), {
+            status: 'approved'
+        });
+        renderContent(); // Refresh
+    } catch (error) {
+        alert('Error approving testimonial: ' + error.message);
+    }
+};
+
+window.deleteTestimonial = async function (id) {
+    if (!confirm('Delete this testimonial?')) return;
+    try {
+        await deleteDoc(doc(db, 'testimonials', id));
+        renderContent(); // Refresh
+    } catch (error) {
+        alert('Error deleting testimonial: ' + error.message);
+    }
+};
 
 function openModal(item = null) {
     const modal = document.getElementById('itemModal');

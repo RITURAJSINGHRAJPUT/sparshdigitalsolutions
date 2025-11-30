@@ -1,0 +1,42 @@
+/* Carousel Container */
+.testimonial-carousel-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 2rem 0;
+    /* Mask to fade edges */
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* Track */
+.testimonial-track {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    /* Animation will be handled by JS for infinite loop, 
+       but we set a transition for smooth movement */
+    transition: transform 0.5s linear;
+}
+
+/* Cards in Carousel */
+.testimonial-track .testimonial-card {
+    width: 350px;
+    /* Fixed width for consistent sizing */
+    flex-shrink: 0;
+    margin: 0;
+    /* Gap is handled by flex gap */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .testimonial-track .testimonial-card {
+        width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .testimonial-track .testimonial-card {
+        width: 280px;
+    }
+}

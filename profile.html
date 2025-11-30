@@ -126,119 +126,157 @@
             align-items: center;
             font-weight: 600;
         }
+    </style>
+</head>
 
-        <h1 id="profile-name">Loading...</h1><p id="profile-email">...</p><p id="profile-phone" style="margin-top: 0.5rem; font-size: 0.9rem;"><i data-lucide="phone"
+<body>
+    <div class="noise-overlay"></div>
 
-        style="width: 14px; display: inline-block; vertical-align: middle;"></i><span id="phone-text">...</span></p></div></div><div class="orders-section animate-fade-up delay-100"><h2>Order History</h2><div id="orders-list"><p style="text-align: center; color: var(--text-muted);">Loading orders...</p></div></div></main><script type="module">import {
-            auth,
-            db
-        }
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="Images/logo.png" alt="Sparsh Digital Solutions">
+            </a>
 
-        from './js/firebase-config.js';
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="product.html" class="nav-link">Products</a>
+                <a href="success-stories.html" class="nav-link">Success Stories</a>
+                <a href="about.html" class="nav-link">About</a>
+                <button id="nav-logout-btn" class="nav-link"
+                    style="background: none; border: none; cursor: pointer; font-family: inherit; font-size: inherit; display: none;">Logout</button>
+                <a href="contact.html" class="btn btn-primary btn-pulse">Contact Us</a>
+            </div>
 
-        import {
-            onAuthStateChanged
-        }
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
 
-        from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu">
+        <div class="mobile-nav-links">
+            <a href="index.html" class="mobile-link">Home</a>
+            <a href="services.html" class="mobile-link">Services</a>
+            <a href="product.html" class="mobile-link">Products</a>
+            <a href="success-stories.html" class="mobile-link">Success Stories</a>
+            <a href="about.html" class="mobile-link">About</a>
+            <a href="contact.html" class="mobile-link btn btn-primary btn-pulse">Contact Us</a>
+        </div>
+    </div>
 
-        import {
-            doc,
-            getDoc
-        }
+    <main class="profile-container">
+        <div class="profile-header animate-fade-up">
+            <div class="profile-avatar" id="profile-avatar">U</div>
+            <div class="profile-info">
+                <h1 id="profile-name">Loading...</h1>
+                <p id="profile-email">...</p>
+                <p id="profile-phone" style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    <i data-lucide="phone" style="width: 14px; display: inline-block; vertical-align: middle;"></i>
+                    <span id="phone-text">...</span>
+                </p>
+            </div>
+        </div>
 
-        from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        <div class="orders-section animate-fade-up delay-100">
+            <h2>Order History</h2>
+            <div id="orders-list">
+                <p style="text-align: center; color: var(--text-muted);">Loading orders...</p>
+            </div>
+        </div>
+    </main>
 
-        import {
-            getUserOrders,
-            logoutUser
-        }
+    <script type="module">
+        import { auth, db } from './js/firebase-config.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { getUserOrders, logoutUser } from './js/user-auth.js';
 
-        from './js/user-auth.js';
+        // Initialize Lucide icons
+        lucide.createIcons();
 
-        onAuthStateChanged(auth, async (user)=> {
-                if (user) {
+        // Mobile Menu Logic
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        const mobileMenu = document.querySelector('.mobile-menu');
 
-                    // Fetch User Details from Firestore
-                    try {
-                        const userDoc=await getDoc(doc(db, "users", user.uid));
-
-                        if (userDoc.exists()) {
-                            const userData=userDoc.data();
-                            document.getElementById('profile-name').textContent=userData.name || user.displayName || 'User';
-                            document.getElementById('profile-email').textContent=userData.email || user.email;
-                            document.getElementById('phone-text').textContent=userData.phone || 'N/A';
-                            document.getElementById('profile-avatar').textContent=(userData.name || user.email)[0].toUpperCase();
-                        }
-
-                        else {
-                            document.getElementById('profile-name').textContent=user.displayName || 'User';
-                            document.getElementById('profile-email').textContent=user.email;
-                        }
-
-                        // Fetch Orders
-                        const orders=await getUserOrders(user.uid);
-                        renderOrders(orders);
-
-                    }
-
-                    catch (error) {
-                        console.error("Error fetching profile:", error);
-                    }
-                }
-
-                else {
-                    window.location.href='login.html';
-                }
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+                const icon = mobileMenu.classList.contains('active') ? 'x' : 'menu';
+                mobileBtn.innerHTML = `<i data-lucide="${icon}"></i>`;
+                lucide.createIcons();
             });
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                // Fetch User Details from Firestore
+                try {
+                    const userDoc = await getDoc(doc(db, "users", user.uid));
+
+                    if (userDoc.exists()) {
+                        const userData = userDoc.data();
+                        document.getElementById('profile-name').textContent = userData.name || user.displayName || 'User';
+                        document.getElementById('profile-email').textContent = userData.email || user.email;
+                        document.getElementById('phone-text').textContent = userData.phone || 'N/A';
+                        const initial = (userData.name || user.email || 'U')[0].toUpperCase();
+                        document.getElementById('profile-avatar').textContent = initial;
+                    } else {
+                        document.getElementById('profile-name').textContent = user.displayName || 'User';
+                        document.getElementById('profile-email').textContent = user.email;
+                    }
+
+                    // Fetch Orders
+                    const orders = await getUserOrders(user.uid);
+                    renderOrders(orders);
+
+                } catch (error) {
+                    console.error("Error fetching profile:", error);
+                    document.getElementById('orders-list').innerHTML = '<p style="text-align: center; color: red;">Error loading profile data.</p>';
+                }
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
 
         function renderOrders(orders) {
-            const container=document.getElementById('orders-list');
+            const container = document.getElementById('orders-list');
 
-            if (orders.length===0) {
-                container.innerHTML='<p style="text-align: center; color: var(--text-muted);">No orders found.</p>';
+            if (orders.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">No orders found.</p>';
                 return;
             }
 
-            container.innerHTML=orders.map(order=> ` <div class="order-card" > <div class="order-header" > <div> <span style="display: block; font-weight: 600; color: var(--text-main);" >Order #$ {
-                    order.id.slice(0, 8)
-                }
-
-                </span> <span style="font-size: 0.85rem; color: var(--text-muted);" >$ {
-                    new Date(order.createdAt).toLocaleDateString()
-                }
-
-                </span> </div> <span class="order-status status-${order.status.toLowerCase()}" >$ {
-                    order.status
-                }
-
-                </span> </div> <div class="order-items" > $ {
-                    order.items.map(item=> ` <div class="order-item" > <span>$ {
-                            item.title
-                        }
-
-                        x $ {
-                            item.quantity
-                        }
-
-                        </span> <span>₹$ {
-                            item.price * item.quantity
-                        }
-
-                        </span> </div> `).join('')
-                }
-
-                </div> <div class="order-footer" > <span>Payment: $ {
-                    order.paymentMethod || 'N/A'
-                }
-
-                </span> <span style="color: var(--primary); font-size: 1.1rem;" >Total: ₹$ {
-                    order.totalAmount
-                }
-
-                </span> </div> </div> `).join('');
+            container.innerHTML = orders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-main);">Order #${order.id.slice(0, 8)}</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">${new Date(order.createdAt).toLocaleDateString()}</span>
+                        </div>
+                        <span class="order-status status-${(order.status || 'pending').toLowerCase()}">${order.status || 'Pending'}</span>
+                    </div>
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <span>${item.title} x ${item.quantity}</span>
+                                <span>₹${item.price * item.quantity}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-footer">
+                        <span>Payment: ${order.paymentMethod || 'N/A'}</span>
+                        <span style="color: var(--primary); font-size: 1.1rem;">Total: ₹${order.totalAmount}</span>
+                    </div>
+                </div>
+            `).join('');
 
             lucide.createIcons();
         }
+    </script>
+</body>
 
-        </script></body></html>
+</html>

@@ -19,20 +19,37 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // Auth State Monitor
+// Auth State Monitor
 onAuthStateChanged(auth, async (user) => {
+    // Desktop Elements
     const loginLink = document.getElementById('nav-login-link');
     const logoutBtn = document.getElementById('nav-logout-btn');
     const profileLink = document.getElementById('nav-profile-link');
 
+    // Mobile Elements
+    const mobileLoginLink = document.getElementById('mobile-login-link');
+    const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+    const mobileProfileLink = document.getElementById('mobile-profile-link');
+
     if (user) {
         // User is signed in
         console.log('User signed in:', user.email);
+
+        // Hide Login, Show Logout/Profile
         if (loginLink) loginLink.style.display = 'none';
+        if (mobileLoginLink) mobileLoginLink.style.display = 'none';
+
         if (logoutBtn) {
             logoutBtn.style.display = 'inline-block';
             logoutBtn.onclick = logoutUser;
         }
+        if (mobileLogoutBtn) {
+            mobileLogoutBtn.style.display = 'block'; // Block for mobile menu
+            mobileLogoutBtn.onclick = logoutUser;
+        }
+
         if (profileLink) profileLink.style.display = 'inline-block';
+        if (mobileProfileLink) mobileProfileLink.style.display = 'block';
 
         // Check if on login/register page, redirect to checkout or home
         const path = window.location.pathname;
@@ -44,9 +61,16 @@ onAuthStateChanged(auth, async (user) => {
     } else {
         // User is signed out
         console.log('User signed out');
+
+        // Show Login, Hide Logout/Profile
         if (loginLink) loginLink.style.display = 'inline-block';
+        if (mobileLoginLink) mobileLoginLink.style.display = 'block';
+
         if (logoutBtn) logoutBtn.style.display = 'none';
+        if (mobileLogoutBtn) mobileLogoutBtn.style.display = 'none';
+
         if (profileLink) profileLink.style.display = 'none';
+        if (mobileProfileLink) mobileProfileLink.style.display = 'none';
     }
 });
 
