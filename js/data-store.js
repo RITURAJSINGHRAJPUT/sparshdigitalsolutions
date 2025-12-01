@@ -55,8 +55,8 @@ const DEFAULT_DATA = {
                 'Long-lasting print'
             ],
             category: 'NFC Cards',
-            image: 'Images/5.jpg',
-            images: ['Images/Pvc.jpg', 'Images/8.jpg', 'Images/5.jpg'],
+            image: 'images/5.jpg',
+            images: ['images/Pvc.jpg', 'images/8.jpg', 'images/5.jpg'],
             link: 'contact.html',
             linkText: 'Buy PVC NFC Card',
             btnClass: 'btn-primary',
@@ -75,8 +75,8 @@ const DEFAULT_DATA = {
                 'Highly durable'
             ],
             category: 'NFC Cards',
-            image: 'Images/metal.jpg',
-            images: ['Images/metal.jpg', 'Images/5.jpg', 'Images/8.jpg'],
+            image: 'images/metal.jpg',
+            images: ['images/metal.jpg', 'images/5.jpg', 'images/8.jpg'],
             link: 'contact.html',
             linkText: 'Buy Metal NFC Card',
             btnClass: 'btn-primary',
@@ -95,8 +95,8 @@ const DEFAULT_DATA = {
                 'QR + NFC smart integration'
             ],
             category: 'NFC Cards',
-            image: 'Images/team.jpg',
-            images: ['Images/team.jpg', 'Images/enterprise.jpg', 'Images/1.jpg'],
+            image: 'images/team.jpg',
+            images: ['images/team.jpg', 'images/enterprise.jpg', 'images/1.jpg'],
             link: 'contact.html',
             linkText: 'Request Bulk Pricing',
             btnClass: 'btn-secondary',
@@ -115,8 +115,8 @@ const DEFAULT_DATA = {
                 'User-friendly Interface'
             ],
             category: 'Software',
-            image: 'Images/1.jpg',
-            images: ['Images/1.jpg', 'Images/3.jpg', 'Images/4.jpg'],
+            image: 'images/1.jpg',
+            images: ['images/1.jpg', 'images/3.jpg', 'images/4.jpg'],
             link: 'contact.html',
             linkText: 'Get POS App',
             btnClass: 'btn-primary',
@@ -135,8 +135,8 @@ const DEFAULT_DATA = {
                 'Mobile App Integration'
             ],
             category: 'Software',
-            image: 'Images/3.jpg',
-            images: ['Images/3.jpg', 'Images/4.jpg', 'Images/1.jpg'],
+            image: 'images/3.jpg',
+            images: ['images/3.jpg', 'images/4.jpg', 'images/1.jpg'],
             link: 'contact.html',
             linkText: 'Get Eco Track',
             btnClass: 'btn-primary',
@@ -155,8 +155,8 @@ const DEFAULT_DATA = {
                 'Remote Management App'
             ],
             category: 'IoT',
-            image: 'Images/4.jpg',
-            images: ['Images/4.jpg', 'Images/3.jpg', 'Images/1.jpg'],
+            image: 'images/4.jpg',
+            images: ['images/4.jpg', 'images/3.jpg', 'images/1.jpg'],
             link: 'contact.html',
             linkText: 'Get AgriIOT',
             btnClass: 'btn-primary',
@@ -171,8 +171,8 @@ const DEFAULT_DATA = {
             clientName: 'FreshMart',
             date: '2024-02-15',
             fullStory: 'FreshMart was struggling with slow checkout times and inventory discrepancies. We implemented our custom POS App, integrating real-time inventory management and sales analytics. The result was a 40% reduction in checkout time and a 99% accuracy in stock levels, significantly improving customer satisfaction.',
-            beforeImage: 'Images/1.jpg',
-            afterImage: 'Images/1.jpg'
+            beforeImage: 'images/1.jpg',
+            afterImage: 'images/1.jpg'
         },
         {
             id: '2',
@@ -181,8 +181,8 @@ const DEFAULT_DATA = {
             clientName: 'FastTrack Logistics',
             date: '2024-03-10',
             fullStory: 'FastTrack Logistics faced challenges with spoilage during cold chain transport. By deploying our Eco Track solution, they gained real-time visibility into temperature and location. This proactive monitoring allowed them to prevent spoilage events, reducing losses by 25% within the first quarter.',
-            beforeImage: 'Images/3.jpg',
-            afterImage: 'Images/4.jpg'
+            beforeImage: 'images/3.jpg',
+            afterImage: 'images/4.jpg'
         },
         {
             id: '3',
@@ -191,8 +191,8 @@ const DEFAULT_DATA = {
             clientName: 'GreenAcres',
             date: '2024-04-05',
             fullStory: 'GreenAcres wanted to optimize water usage and improve crop health. Our AgriIOT solution provided soil moisture sensors and automated irrigation control. This data-driven approach optimized water usage by 20% and increased overall crop yield by 30%, proving the value of smart agriculture.',
-            beforeImage: 'Images/4.jpg',
-            afterImage: 'Images/3.jpg'
+            beforeImage: 'images/4.jpg',
+            afterImage: 'images/3.jpg'
         },
         {
             id: '4',
@@ -201,8 +201,8 @@ const DEFAULT_DATA = {
             clientName: 'TechCorp Global',
             date: '2024-01-20',
             fullStory: 'TechCorp Global needed a modern way to share contact details and maintain brand consistency. We deployed our Team / Enterprise NFC cards for their 500+ staff. The centralized admin dashboard allowed for easy management of profiles, ensuring every employee presented a unified and professional brand image.',
-            beforeImage: 'Images/team.jpg',
-            afterImage: 'Images/team.jpg'
+            beforeImage: 'images/team.jpg',
+            afterImage: 'images/team.jpg'
         }
     ],
     projects: [],
