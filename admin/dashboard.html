@@ -9,7 +9,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | Sparsh Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="css/admin.css">
 </head>
@@ -22,35 +24,41 @@
                 <img src="../Images/logo.png" alt="Sparsh Digital" style="height: 32px;">
             </div>
             <nav class="sidebar-nav">
-                <a class="nav-item active" data-tab="services">
-                    <i data-lucide="layers"></i> Services
+                <a href="#" class="nav-item active" data-tab="analytics">
+                    <i data-lucide="bar-chart-2"></i>
+                    Analytics
                 </a>
-                <a class="nav-item" data-tab="products">
-                    <i data-lucide="package"></i> Products
+                <a href="#" class="nav-item" data-tab="users">
+                    <i data-lucide="users"></i>
+                    Users
                 </a>
-                <a class="nav-item" data-tab="successStories">
-                    <i data-lucide="award"></i> Success Stories
+                <a href="#" class="nav-item" data-tab="orders">
+                    <i data-lucide="shopping-cart"></i>
+                    Orders
                 </a>
-                <a class="nav-item" data-tab="projects">
+                <a href="#" class="nav-item" data-tab="successStories">
+                    <i data-lucide="message-square"></i>
+                    Testimonials
+                </a>
+                <!-- <a class="nav-item" data-tab="projects">
                     <i data-lucide="briefcase"></i> Projects
-                </a>
-                <a class="nav-item" data-tab="testimonials">
-                    <i data-lucide="message-square"></i> Testimonials
-                </a>
-                <button class="nav-item logout-btn" id="logoutBtn">
-                    <i data-lucide="log-out"></i> Logout
-                </button>
+                </a> -->
             </nav>
+            <button id="logoutBtn" class="logout-btn btn">
+                <i data-lucide="log-out"></i>
+                Logout
+            </button>
         </aside>
 
         <!-- Main Content -->
         <main class="main-content">
-            <div class="page-header">
-                <h1 class="page-title" id="pageTitle">Services</h1>
-                <button class="btn btn-primary btn-sm" id="addItemBtn">
-                    <i data-lucide="plus"></i> Add New
+            <header class="page-header">
+                <h2 class="page-title" id="pageTitle">Testimonials</h2>
+                <button class="btn btn-primary" id="addItemBtn">
+                    <i data-lucide="plus"></i>
+                    Add New
                 </button>
-            </div>
+            </header>
 
             <!-- Content Grid -->
             <div class="content-grid" id="contentGrid">
@@ -59,29 +67,45 @@
         </main>
     </div>
 
-    <!-- Add/Edit Modal -->
-    <div class="modal" id="itemModal">
+    <!-- Testimonials Modal (formerly Success Stories) -->
+    <div class="modal" id="storyModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="modalTitle">Add Item</h3>
-                <button class="close-btn" onclick="closeModal()">
+                <h3 id="storyModalTitle">Add Testimonial</h3>
+                <button class="close-btn" onclick="closeModal('storyModal')">
                     <i data-lucide="x"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <form id="itemForm">
-                    <!-- Form fields will be dynamically generated -->
+                <form id="storyForm">
+                    <input type="hidden" id="storyId">
+                    <div class="form-group">
+                        <label class="form-label">Client Name / Title</label>
+                        <input type="text" id="storyTitle" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Feedback / Description</label>
+                        <textarea id="storyDescription" class="form-input" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select id="storyStatus" class="form-input">
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" onclick="closeModal('storyModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
                 </form>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
-                <button class="btn btn-primary" onclick="saveItem()">Save Changes</button>
             </div>
         </div>
     </div>
 
-    <script src="../js/data-store.js"></script>
-    <script type="module" src="js/admin.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
 </body>
 
 </html>

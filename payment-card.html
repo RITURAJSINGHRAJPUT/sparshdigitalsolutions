@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Payment | Sparsh Digital Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+        }
+
+        .payment-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-visual {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.1) 50%, transparent 52%);
+            background-size: 200% 200%;
+        }
+
+        .chip {
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(135deg, #ffd700 0%, #daa520 100%);
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .card-number-display {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .card-details-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .loader {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 0.5rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="payment-card">
+        <div class="card-visual">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div class="chip"></div>
+                <i data-lucide="wifi" style="opacity: 0.8;"></i>
+            </div>
+            <div>
+                <div class="card-number-display">•••• •••• •••• ••••</div>
+                <div class="card-details-display">
+                    <span>Card Holder</span>
+                    <span>MM/YY</span>
+                </div>
+            </div>
+        </div>
+
+        <form id="card-form" onsubmit="processPayment(event)">
+            <div class="form-group">
+                <label class="form-label">Card Number</label>
+                <input type="text" class="form-input" placeholder="0000 0000 0000 0000" maxlength="19" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Expiry Date</label>
+                    <input type="text" class="form-input" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">CVV</label>
+                    <input type="password" class="form-input" placeholder="123" maxlength="3" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Card Holder Name</label>
+                <input type="text" class="form-input" placeholder="John Doe" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                <span>Pay <span id="amount-btn"></span></span>
+                <div class="loader"></div>
+            </button>
+        </form>
+    </div>
+
+    <script src="js/data-store.js"></script>
+    <script type="module">
+        import { saveOrder } from './js/user-auth.js';
+
+        lucide.createIcons();
+
+        // Load Order Data
+        const orderData = JSON.parse(sessionStorage.getItem('pendingOrder'));
+        if (!orderData) {
+            alert('No pending order found.');
+            window.location.href = 'cart.html';
+        }
+
+        document.getElementById('amount-btn').textContent = `₹${orderData.totalAmount}`;
+
+        // Input Formatting
+        const cardInput = document.querySelector('input[placeholder="0000 0000 0000 0000"]');
+        cardInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/(.{4})/g, '$1 ').trim();
+            e.target.value = value;
+            document.querySelector('.card-number-display').textContent = value || '•••• •••• •••• ••••';
+        });
+
+        window.processPayment = async (e) => {
+            e.preventDefault();
+            const btn = document.querySelector('.btn-primary');
+            const loader = document.querySelector('.loader');
+
+            btn.disabled = true;
+            loader.style.display = 'block';
+            btn.querySelector('span').textContent = 'Processing...';
+
+            // Simulate Payment Delay
+            setTimeout(async () => {
+                try {
+                    await saveOrder(orderData);
+                    dataStore.clearCart();
+                    sessionStorage.removeItem('pendingOrder');
+                    alert('Payment Successful!');
+                    window.location.href = 'profile.html';
+                } catch (error) {
+                    console.error(error);
+                    alert('Payment Failed: ' + error.message);
+                    btn.disabled = false;
+                    loader.style.display = 'none';
+                    btn.querySelector('span').textContent = `Pay ₹${orderData.totalAmount}`;
+                }
+            }, 3000);
+        };
+    </script>
+</body>
+
+</html>

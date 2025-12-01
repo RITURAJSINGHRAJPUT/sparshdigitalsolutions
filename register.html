@@ -169,7 +169,8 @@
 
             try {
                 await registerUser(email, password, name, phone);
-                // Redirect handled by onAuthStateChanged in user-auth.js
+                // Manual redirect after successful registration and data save
+                window.location.href = 'index.html';
             } catch (error) {
                 alert('Registration Failed: ' + error.message);
                 btn.disabled = false;

@@ -55,11 +55,12 @@
         .form-input {
             width: 100%;
             padding: 0.8rem 1rem;
-            background: rgba(23, 8, 8, 0.05);
+            background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--glass-border);
             border-radius: 20px;
             padding: 1rem;
             height: fit-content;
+            color: white;
         }
 
         .summary-item {
@@ -180,7 +181,7 @@
     </main>
 
     <!-- Footer -->
-     <footer class="footer">
+    <footer class="footer">
         <div class="container footer-content">
             <div class="footer-brand">
                 <a href="index.html" class="logo"><img src="Images/logo.png" alt="Sparsh Digital Solutions"></a>
@@ -201,8 +202,10 @@
             <div class="footer-col">
                 <h4>Connect</h4>
                 <div class="social-links">
-                    <a href="https://www.instagram.com/sparshnfc/" aria-label="Instagram"><i data-lucide="instagram"></i></a>
-                    <a href="https://www.linkedin.com/in/sparsh-nfc-60396237a/" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    <a href="https://www.instagram.com/sparshnfc/" aria-label="Instagram"><i
+                            data-lucide="instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/sparsh-nfc-60396237a/" aria-label="LinkedIn"><i
+                            data-lucide="linkedin"></i></a>
                     <a href="https://twitter.com/sparshnfc" aria-label="Twitter"><i data-lucide="twitter"></i></a>
                 </div>
             </div>
@@ -216,7 +219,9 @@
     <script src="js/main.js"></script>
     <script type="module">
         import { checkAuthProtection, saveOrder } from './js/user-auth.js';
-        import { auth } from './js/firebase-config.js';
+        import { auth, db } from './js/firebase-config.js';
+        import { doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
         checkAuthProtection();
 
@@ -240,6 +245,34 @@
             const totalAmount = dataStore.getCartTotal();
             totalEl.textContent = `₹${totalAmount}`;
 
+            // Pre-fill User Details
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    try {
+                        const userDoc = await getDoc(doc(db, "users", user.uid));
+                        if (userDoc.exists()) {
+                            const data = userDoc.data();
+                            const form = document.getElementById('checkout-form');
+
+                            // Fill basic info
+                            form.querySelector('input[type="text"]').value = data.name || user.displayName || '';
+                            form.querySelector('input[type="email"]').value = data.email || user.email || '';
+                            form.querySelector('input[type="tel"]').value = data.phone || '';
+
+                            // Fill address if exists
+                            if (data.address) {
+                                form.querySelector('textarea').value = data.address.street || '';
+                                const inputs = form.querySelectorAll('input[type="text"]');
+                                if (inputs[1]) inputs[1].value = data.address.city || '';
+                                if (inputs[2]) inputs[2].value = data.address.zip || '';
+                            }
+                        }
+                    } catch (error) {
+                        console.error("Error fetching user details:", error);
+                    }
+                }
+            });
+
             document.getElementById('checkout-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const btn = e.target.querySelector('button[type="submit"]');
@@ -262,6 +295,16 @@
                     const user = auth.currentUser;
                     if (!user) throw new Error("User not logged in");
 
+                    // Auto-save address to profile
+                    await updateDoc(doc(db, "users", user.uid), {
+                        phone: shippingDetails.phone,
+                        address: {
+                            street: shippingDetails.address,
+                            city: shippingDetails.city,
+                            zip: shippingDetails.zip
+                        }
+                    });
+
                     const orderData = {
                         userId: user.uid,
                         items: cart,
@@ -271,11 +314,22 @@
                         status: 'Pending'
                     };
 
+                    if (paymentMethod === 'UPI') {
+                        sessionStorage.setItem('pendingOrder', JSON.stringify(orderData));
+                        window.location.href = 'payment-upi.html';
+                        return;
+                    } else if (paymentMethod === 'Card') {
+                        sessionStorage.setItem('pendingOrder', JSON.stringify(orderData));
+                        window.location.href = 'payment-card.html';
+                        return;
+                    }
+
+                    // For COD
                     await saveOrder(orderData);
 
                     dataStore.clearCart();
                     alert('Order placed successfully! Thank you for shopping with us.');
-                    window.location.href = 'profile.html'; // Redirect to profile to see order
+                    window.location.href = 'profile.html';
                 } catch (error) {
                     console.error("Order Error:", error);
                     alert('Failed to place order: ' + error.message);

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Payment | Sparsh Digital Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+        }
+
+        .payment-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .amount-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 1.5rem 0;
+            background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timer {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .upi-apps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .upi-app {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .upi-app:hover,
+        .upi-app.selected {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+        }
+
+        .upi-app i {
+            width: 24px;
+            height: 24px;
+        }
+
+        .qr-code {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .loader {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 0.5rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="payment-card">
+        <h2 style="font-family: var(--font-heading);">Pay via UPI</h2>
+        <div class="amount-display" id="amount">₹0</div>
+        <div class="timer">Session expires in <span id="countdown">05:00</span></div>
+
+        <div class="qr-code">
+            <!-- Placeholder QR Code -->
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=sparsh@upi&pn=SparshDigital"
+                alt="UPI QR">
+        </div>
+
+        <div class="upi-apps">
+            <div class="upi-app selected" onclick="selectApp(this)">
+                <i data-lucide="smartphone"></i>
+                <span>GPay</span>
+            </div>
+            <div class="upi-app" onclick="selectApp(this)">
+                <i data-lucide="smartphone"></i>
+                <span>PhonePe</span>
+            </div>
+            <div class="upi-app" onclick="selectApp(this)">
+                <i data-lucide="smartphone"></i>
+                <span>Paytm</span>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="processPayment()">
+            <span>Complete Payment</span>
+            <div class="loader"></div>
+        </button>
+    </div>
+
+    <script src="js/data-store.js"></script>
+    <script type="module">
+        import { saveOrder } from './js/user-auth.js';
+
+        lucide.createIcons();
+
+        // Load Order Data
+        const orderData = JSON.parse(sessionStorage.getItem('pendingOrder'));
+        if (!orderData) {
+            alert('No pending order found.');
+            window.location.href = 'cart.html';
+        }
+
+        document.getElementById('amount').textContent = `₹${orderData.totalAmount}`;
+
+        // Timer Logic
+        let timeLeft = 300;
+        const timerEl = document.getElementById('countdown');
+        const timer = setInterval(() => {
+            timeLeft--;
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            timerEl.textContent = `${m}:${s}`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                alert('Session expired');
+                window.location.href = 'cart.html';
+            }
+        }, 1000);
+
+        window.selectApp = (el) => {
+            document.querySelectorAll('.upi-app').forEach(app => app.classList.remove('selected'));
+            el.classList.add('selected');
+        };
+
+        window.processPayment = async () => {
+            const btn = document.querySelector('.btn-primary');
+            const loader = document.querySelector('.loader');
+
+            btn.disabled = true;
+            loader.style.display = 'block';
+            btn.querySelector('span').textContent = 'Processing...';
+
+            // Simulate Payment Delay
+            setTimeout(async () => {
+                try {
+                    await saveOrder(orderData);
+                    dataStore.clearCart();
+                    sessionStorage.removeItem('pendingOrder');
+                    alert('Payment Successful!');
+                    window.location.href = 'profile.html';
+                } catch (error) {
+                    console.error(error);
+                    alert('Payment Failed: ' + error.message);
+                    btn.disabled = false;
+                    loader.style.display = 'none';
+                    btn.querySelector('span').textContent = 'Complete Payment';
+                }
+            }, 3000);
+        };
+    </script>
+</body>
+
+</html>

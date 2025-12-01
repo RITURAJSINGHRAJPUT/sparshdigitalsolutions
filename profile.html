@@ -9,122 +9,413 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile | Sparsh Digital Solutions</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="css/style.css">
     <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.1);
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+
         body {
             background: var(--bg-dark);
             color: var(--text-main);
             font-family: var(--font-body);
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.08) 0%, transparent 25%);
         }
 
         .profile-container {
-            padding: 8rem 0 4rem;
+            padding: 8rem 2rem 4rem;
             max-width: 1000px;
             margin: 0 auto;
         }
 
+        /* --- Header Section --- */
         .profile-header {
-            background: var(--glass-bg);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
             border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 2rem;
-            margin-bottom: 3rem;
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 2rem;
             display: flex;
             align-items: center;
-            gap: 2rem;
+            gap: 2.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.03) 50%, transparent 52%);
+            background-size: 200% 200%;
+            animation: shine 10s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes shine {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
         }
 
         .profile-avatar {
-            width: 80px;
-            height: 80px;
-            background: var(--primary);
+            width: 100px;
+            height: 100px;
+            background: var(--primary-gradient);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
+            font-size: 3rem;
             color: white;
             font-weight: 700;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            border: 4px solid rgba(255, 255, 255, 0.1);
         }
 
         .profile-info h1 {
             font-family: var(--font-heading);
+            font-size: 2.5rem;
             margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .profile-info p {
             color: var(--text-muted);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
+        /* --- Stats Grid --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* --- Orders Section --- */
         .orders-section h2 {
             font-family: var(--font-heading);
+            font-size: 1.8rem;
             margin-bottom: 2rem;
-            border-bottom: 1px solid var(--glass-border);
-            padding-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .orders-section h2::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--glass-border), transparent);
         }
 
         .order-card {
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
-            border-radius: 15px;
-            padding: 1.5rem;
+            border-radius: 20px;
+            padding: 2rem;
             margin-bottom: 1.5rem;
-            transition: var(--transition);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
 
         .order-card:hover {
             border-color: var(--primary);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
         }
 
         .order-header {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 1rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .order-id {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .order-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
         }
 
         .order-status {
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
             font-size: 0.85rem;
-            background: rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .status-pending {
-            color: #ffd700;
-            background: rgba(255, 215, 0, 0.1);
+            background: rgba(234, 179, 8, 0.1);
+            color: #eab308;
+            border: 1px solid rgba(234, 179, 8, 0.2);
         }
 
         .status-processing {
-            color: #00bfff;
-            background: rgba(0, 191, 255, 0.1);
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.2);
         }
 
-        .status-completed {
-            color: #00ff00;
-            background: rgba(0, 255, 0, 0.1);
+        .status-shipped {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .status-delivered {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .status-cancelled {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* --- Status Bar --- */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+            padding: 0 1rem;
+        }
+
+        .status-bar::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            right: 20px;
+            height: 2px;
+            background: var(--glass-border);
+            z-index: 0;
+        }
+
+        .status-step {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            width: 80px;
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-step.active .step-circle {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .status-step.active .step-label {
+            color: var(--primary);
+        }
+
+        .status-step.completed .step-circle {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .status-step.completed .step-label {
+            color: var(--primary);
         }
 
         .order-items {
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         .order-item {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
+            padding: 0.75rem 0;
             color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
         }
 
         .order-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-weight: 600;
+            padding-top: 0.5rem;
+        }
+
+        .total-amount {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-download {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-download:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* Animations */
+        .animate-fade-up {
+            animation: fadeUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+
+            .profile-info p {
+                justify-content: center;
+            }
+
+            .order-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .status-bar {
+                overflow-x: auto;
+                padding-bottom: 1rem;
+            }
+
+            .status-step {
+                min-width: 80px;
+            }
         }
     </style>
 </head>
@@ -169,22 +460,64 @@
     </div>
 
     <main class="profile-container">
+        <!-- Profile Header -->
         <div class="profile-header animate-fade-up">
             <div class="profile-avatar" id="profile-avatar">U</div>
             <div class="profile-info">
                 <h1 id="profile-name">Loading...</h1>
-                <p id="profile-email">...</p>
-                <p id="profile-phone" style="margin-top: 0.5rem; font-size: 0.9rem;">
-                    <i data-lucide="phone" style="width: 14px; display: inline-block; vertical-align: middle;"></i>
-                    <span id="phone-text">...</span>
+                <p id="profile-email"><i data-lucide="mail" style="width: 16px;"></i> ...</p>
+                <p id="profile-phone"><i data-lucide="phone" style="width: 16px;"></i> <span id="phone-text">...</span>
                 </p>
             </div>
         </div>
 
-        <div class="orders-section animate-fade-up delay-100">
-            <h2>Order History</h2>
+        <!-- Stats Grid -->
+        <div class="stats-grid animate-fade-up delay-100">
+            <div class="stat-card">
+                <span class="stat-label">Total Orders</span>
+                <span class="stat-value" id="total-orders">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Total Spent</span>
+                <span class="stat-value" id="total-spent">₹0</span>
+            </div>
+        </div>
+
+        <!-- Address Section -->
+        <div class="orders-section animate-fade-up delay-200" style="margin-bottom: 3rem;">
+            <h2><i data-lucide="map-pin"></i> Saved Address</h2>
+            <div class="stat-card" style="flex-direction: row; justify-content: space-between; align-items: center;">
+                <div id="address-display">
+                    <p style="color: var(--text-muted);">No address saved.</p>
+                </div>
+                <button class="btn btn-primary" onclick="toggleAddressEdit()"
+                    style="padding: 0.5rem 1rem; font-size: 0.9rem;">Edit</button>
+            </div>
+
+            <!-- Edit Address Form (Hidden by default) -->
+            <form id="address-form"
+                style="display: none; margin-top: 1.5rem; background: var(--glass-bg); padding: 2rem; border-radius: 20px; border: 1px solid var(--glass-border);">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <input type="text" id="addr-street" placeholder="Street Address" class="form-input"
+                        style="grid-column: span 2; width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: white;">
+                    <input type="text" id="addr-city" placeholder="City" class="form-input"
+                        style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: white;">
+                    <input type="text" id="addr-zip" placeholder="ZIP Code" class="form-input"
+                        style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: white;">
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary">Save Address</button>
+                    <button type="button" class="btn" onclick="toggleAddressEdit()"
+                        style="background: transparent; border: 1px solid var(--glass-border); color: white;">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Orders Section -->
+        <div class="orders-section animate-fade-up delay-200">
+            <h2><i data-lucide="package"></i> Order History</h2>
             <div id="orders-list">
-                <p style="text-align: center; color: var(--text-muted);">Loading orders...</p>
+                <p style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading orders...</p>
             </div>
         </div>
     </main>
@@ -192,7 +525,7 @@
     <script type="module">
         import { auth, db } from './js/firebase-config.js';
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
         import { getUserOrders, logoutUser } from './js/user-auth.js';
 
         // Initialize Lucide icons
@@ -211,70 +544,270 @@
             });
         }
 
+        // Logout Logic
+        const logoutBtn = document.getElementById('nav-logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', async () => {
+                try {
+                    await logoutUser();
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    console.error("Logout failed:", error);
+                }
+            });
+        }
+
+        let currentUserData = null;
+
+        // Address Edit Toggle
+        window.toggleAddressEdit = () => {
+            const form = document.getElementById('address-form');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        };
+
+        // Save Address Logic
+        document.getElementById('address-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const street = document.getElementById('addr-street').value;
+            const city = document.getElementById('addr-city').value;
+            const zip = document.getElementById('addr-zip').value;
+            const btn = e.target.querySelector('button[type="submit"]');
+
+            if (!auth.currentUser) return;
+
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            try {
+                await updateDoc(doc(db, "users", auth.currentUser.uid), {
+                    address: { street, city, zip }
+                });
+
+                // Update UI
+                document.getElementById('address-display').innerHTML = `
+                    <p>${street}</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">${city}, ${zip}</p>
+                `;
+                toggleAddressEdit();
+                alert('Address updated successfully!');
+            } catch (error) {
+                console.error("Error saving address:", error);
+                alert('Failed to save address.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Address';
+            }
+        });
+
         onAuthStateChanged(auth, async (user) => {
             if (user) {
-                // Fetch User Details from Firestore
+                // Show logout button
+                if (logoutBtn) logoutBtn.style.display = 'block';
+
+                // Fetch User Details
                 try {
                     const userDoc = await getDoc(doc(db, "users", user.uid));
-
                     if (userDoc.exists()) {
-                        const userData = userDoc.data();
-                        document.getElementById('profile-name').textContent = userData.name || user.displayName || 'User';
-                        document.getElementById('profile-email').textContent = userData.email || user.email;
-                        document.getElementById('phone-text').textContent = userData.phone || 'N/A';
-                        const initial = (userData.name || user.email || 'U')[0].toUpperCase();
+                        currentUserData = userDoc.data();
+                        document.getElementById('profile-name').textContent = currentUserData.name || user.displayName || 'User';
+                        document.getElementById('profile-email').innerHTML = `<i data-lucide="mail" style="width: 16px;"></i> ${currentUserData.email || user.email}`;
+                        document.getElementById('phone-text').textContent = currentUserData.phone || 'N/A';
+                        const initial = (currentUserData.name || user.email || 'U')[0].toUpperCase();
                         document.getElementById('profile-avatar').textContent = initial;
+
+                        // Display Address
+                        if (currentUserData.address) {
+                            document.getElementById('address-display').innerHTML = `
+                                <p>${currentUserData.address.street || ''}</p>
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">${currentUserData.address.city || ''}, ${currentUserData.address.zip || ''}</p>
+                            `;
+                            // Pre-fill form
+                            document.getElementById('addr-street').value = currentUserData.address.street || '';
+                            document.getElementById('addr-city').value = currentUserData.address.city || '';
+                            document.getElementById('addr-zip').value = currentUserData.address.zip || '';
+                        }
                     } else {
-                        document.getElementById('profile-name').textContent = user.displayName || 'User';
-                        document.getElementById('profile-email').textContent = user.email;
+                        currentUserData = {
+                            name: user.displayName || 'User',
+                            email: user.email
+                        };
+                        document.getElementById('profile-name').textContent = currentUserData.name;
+                        document.getElementById('profile-email').innerHTML = `<i data-lucide="mail" style="width: 16px;"></i> ${currentUserData.email}`;
                     }
 
                     // Fetch Orders
                     const orders = await getUserOrders(user.uid);
                     renderOrders(orders);
+                    updateStats(orders);
 
                 } catch (error) {
                     console.error("Error fetching profile:", error);
-                    document.getElementById('orders-list').innerHTML = '<p style="text-align: center; color: red;">Error loading profile data.</p>';
+                    document.getElementById('orders-list').innerHTML = '<p style="text-align: center; color: #ef4444;">Error loading profile data.</p>';
                 }
             } else {
                 window.location.href = 'login.html';
             }
         });
 
+        function updateStats(orders) {
+            document.getElementById('total-orders').textContent = orders.length;
+            const totalSpent = orders.reduce((sum, order) => sum + (Number(order.totalAmount) || 0), 0);
+            document.getElementById('total-spent').textContent = `₹${totalSpent.toLocaleString()}`;
+        }
+
         function renderOrders(orders) {
             const container = document.getElementById('orders-list');
 
             if (orders.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">No orders found.</p>';
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; background: var(--glass-bg); border-radius: 20px; border: 1px solid var(--glass-border);">
+                        <i data-lucide="shopping-bag" style="width: 48px; height: 48px; color: var(--text-muted); margin-bottom: 1rem;"></i>
+                        <p style="color: var(--text-muted);">No orders found yet.</p>
+                        <a href="product.html" class="btn btn-primary" style="margin-top: 1rem;">Start Shopping</a>
+                    </div>
+                `;
+                lucide.createIcons();
                 return;
             }
 
-            container.innerHTML = orders.map(order => `
+            container.innerHTML = orders.map(order => {
+                const status = (order.status || 'Pending').toLowerCase();
+                const steps = ['pending', 'processing', 'shipped', 'delivered'];
+                const currentStepIndex = steps.indexOf(status);
+
+                let stepperHtml = '';
+                if (status !== 'cancelled') {
+                    stepperHtml = `
+                        <div class="status-bar">
+                            ${steps.map((step, index) => `
+                                <div class="status-step ${index <= currentStepIndex ? (index === currentStepIndex ? 'active' : 'completed') : ''}">
+                                    <div class="step-circle">
+                                        ${index < currentStepIndex ? '<i data-lucide="check" style="width: 14px;"></i>' : index + 1}
+                                    </div>
+                                    <span class="step-label">${step}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                return `
                 <div class="order-card">
                     <div class="order-header">
                         <div>
-                            <span style="display: block; font-weight: 600; color: var(--text-main);">Order #${order.id.slice(0, 8)}</span>
-                            <span style="font-size: 0.85rem; color: var(--text-muted);">${new Date(order.createdAt).toLocaleDateString()}</span>
+                            <span class="order-id">Order #${order.id.slice(0, 8)}</span>
+                            <span class="order-date">${new Date(order.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</span>
                         </div>
-                        <span class="order-status status-${(order.status || 'pending').toLowerCase()}">${order.status || 'Pending'}</span>
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <button class="btn-download" onclick="downloadReceipt('${order.id}')">
+                                <i data-lucide="download" style="width: 14px;"></i> Receipt
+                            </button>
+                            <span class="order-status status-${status}">
+                                ${getStatusIcon(order.status || 'Pending')}
+                                ${order.status || 'Pending'}
+                            </span>
+                        </div>
                     </div>
+
+                    ${stepperHtml}
+
                     <div class="order-items">
                         ${order.items.map(item => `
                             <div class="order-item">
-                                <span>${item.title} x ${item.quantity}</span>
-                                <span>₹${item.price * item.quantity}</span>
+                                <span>${item.title} <span style="color: var(--text-muted); font-size: 0.85em;">x${item.quantity}</span></span>
+                                <span>₹${(item.price * item.quantity).toLocaleString()}</span>
                             </div>
                         `).join('')}
                     </div>
                     <div class="order-footer">
-                        <span>Payment: ${order.paymentMethod || 'N/A'}</span>
-                        <span style="color: var(--primary); font-size: 1.1rem;">Total: ₹${order.totalAmount}</span>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Via ${order.paymentMethod || 'Online'}</span>
+                        <span class="total-amount">₹${Number(order.totalAmount).toLocaleString()}</span>
                     </div>
                 </div>
-            `).join('');
+            `}).join('');
 
             lucide.createIcons();
+
+            // Attach event listeners for download buttons since inline onclick won't work with module scope easily
+            // Actually, we can attach to window or use event delegation.
+            // Let's use event delegation on the container.
+            container.addEventListener('click', (e) => {
+                const btn = e.target.closest('.btn-download');
+                if (btn) {
+                    const orderId = btn.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    const order = orders.find(o => o.id === orderId);
+                    if (order) window.downloadReceipt(order); // Call the global function
+                }
+            });
+        }
+
+        window.downloadReceipt = async (order) => {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Header
+            doc.setFontSize(22);
+            doc.setTextColor(99, 102, 241); // Primary color
+            doc.text("Sparsh Digital Solutions", 20, 20);
+
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            doc.text("Receipt", 20, 30);
+
+            // Order Details
+            doc.setFontSize(10);
+            doc.text(`Order ID: #${order.id.slice(0, 8)}`, 20, 45);
+            doc.text(`Date: ${new Date(order.createdAt).toLocaleDateString()}`, 20, 50);
+            doc.text(`Status: ${order.status || 'Pending'}`, 20, 55);
+
+            // Customer Details
+            if (currentUserData) {
+                doc.text(`Customer: ${currentUserData.name}`, 120, 45);
+                doc.text(`Email: ${currentUserData.email}`, 120, 50);
+            }
+
+            // Line
+            doc.setDrawColor(200, 200, 200);
+            doc.line(20, 65, 190, 65);
+
+            // Items
+            let y = 75;
+            doc.setFont(undefined, 'bold');
+            doc.text("Item", 20, y);
+            doc.text("Qty", 140, y);
+            doc.text("Price", 170, y);
+            doc.setFont(undefined, 'normal');
+
+            y += 10;
+            order.items.forEach(item => {
+                doc.text(item.title.substring(0, 50), 20, y);
+                doc.text(item.quantity.toString(), 140, y);
+                doc.text(`Rs. ${(item.price * item.quantity).toLocaleString()}`, 170, y);
+                y += 10;
+            });
+
+            // Total
+            doc.line(20, y + 5, 190, y + 5);
+            y += 15;
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text(`Total Amount: Rs. ${Number(order.totalAmount).toLocaleString()}`, 120, y);
+
+            // Footer
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'normal');
+            doc.setTextColor(150, 150, 150);
+            doc.text("Thank you for your business!", 20, y + 20);
+
+            doc.save(`receipt_${order.id.slice(0, 8)}.pdf`);
+        };
+
+        function getStatusIcon(status) {
+            const s = status.toLowerCase();
+            if (s === 'delivered') return '<i data-lucide="check-circle" style="width: 14px;"></i>';
+            if (s === 'shipped') return '<i data-lucide="truck" style="width: 14px;"></i>';
+            if (s === 'cancelled') return '<i data-lucide="x-circle" style="width: 14px;"></i>';
+            return '<i data-lucide="clock" style="width: 14px;"></i>';
         }
     </script>
 </body>

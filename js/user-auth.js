@@ -53,7 +53,7 @@ onAuthStateChanged(auth, async (user) => {
 
         // Check if on login/register page, redirect to checkout or home
         const path = window.location.pathname;
-        if (path.includes('login.html') || path.includes('register.html')) {
+        if (path.includes('login.html')) {
             const params = new URLSearchParams(window.location.search);
             const redirect = params.get('redirect') || 'index.html';
             window.location.href = redirect;
