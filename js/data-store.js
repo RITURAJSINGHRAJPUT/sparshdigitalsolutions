@@ -231,7 +231,10 @@ class DataStore {
                     const prod = data.products[idx];
                     // Copy any missing or empty fields from defaults (e.g., image, price)
                     for (const key in defaultProd) {
-                        if (!(key in prod) || prod[key] === null || prod[key] === undefined || prod[key] === '') {
+                        // Force update image paths to fix case sensitivity issues
+                        if (key === 'image' || key === 'images') {
+                            prod[key] = defaultProd[key];
+                        } else if (!(key in prod) || prod[key] === null || prod[key] === undefined || prod[key] === '') {
                             prod[key] = defaultProd[key];
                         }
                     }
