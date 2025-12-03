@@ -215,9 +215,9 @@ class DataStore {
     }
 
     init() {
-        let data = JSON.parse(localStorage.getItem('sparsh_data'));
+        let data = JSON.parse(localStorage.getItem('sparsh_data_v1'));
         if (!data) {
-            localStorage.setItem('sparsh_data', JSON.stringify(DEFAULT_DATA));
+            localStorage.setItem('sparsh_data_v1', JSON.stringify(DEFAULT_DATA));
         } else {
             // Force update success stories to ensure new content is visible
             data.successStories = DEFAULT_DATA.successStories;
@@ -248,16 +248,16 @@ class DataStore {
             // Initialize cart if missing
             if (!data.cart) data.cart = [];
 
-            localStorage.setItem('sparsh_data', JSON.stringify(data));
+            localStorage.setItem('sparsh_data_v1', JSON.stringify(data));
         }
     }
 
     getData() {
-        return JSON.parse(localStorage.getItem('sparsh_data'));
+        return JSON.parse(localStorage.getItem('sparsh_data_v1'));
     }
 
     saveData(data) {
-        localStorage.setItem('sparsh_data', JSON.stringify(data));
+        localStorage.setItem('sparsh_data_v1', JSON.stringify(data));
         // Dispatch event for real-time updates across tabs/windows
         window.dispatchEvent(new Event('storage'));
     }
