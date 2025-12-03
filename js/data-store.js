@@ -56,7 +56,7 @@ const DEFAULT_DATA = {
             ],
             category: 'NFC Cards',
             image: 'images/5.jpg',
-            images: ['images/Pvc.jpg', 'images/8.jpg', 'images/5.jpg'],
+            images: ['images/pvc.jpg', 'images/8.jpg', 'images/5.jpg'],
             link: 'contact.html',
             linkText: 'Buy PVC NFC Card',
             btnClass: 'btn-primary',
