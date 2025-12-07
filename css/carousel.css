@@ -17,11 +17,13 @@
     /* Animation will be handled by JS for infinite loop, 
        but we set a transition for smooth movement */
     transition: transform 0.5s linear;
+    align-items: stretch;
 }
 
 /* Cards in Carousel */
 .testimonial-track .testimonial-card {
     width: 350px;
+    height: auto;
     /* Fixed width for consistent sizing */
     flex-shrink: 0;
     margin: 0;
