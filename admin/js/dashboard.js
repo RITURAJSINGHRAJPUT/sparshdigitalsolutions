@@ -159,13 +159,26 @@ async function fetchCollectionCount(collectionName) {
 
 async function loadAnalytics(grid) {
     try {
-        const [usersCount, productsCount, servicesCount, ordersCount, totalRevenue] = await Promise.all([
+        // Fetch Firestore counts
+        const [usersCount, ordersCount, totalRevenue] = await Promise.all([
             fetchCollectionCount('users'),
-            fetchCollectionCount('products'),
-            fetchCollectionCount('services'),
             fetchCollectionCount('orders'),
             fetchTotalRevenue()
         ]);
+
+        // Fetch LocalStorage counts (Products & Services)
+        let productsCount = 0;
+        let servicesCount = 0;
+
+        try {
+            const localData = JSON.parse(localStorage.getItem('sparsh_data_v1'));
+            if (localData) {
+                productsCount = localData.products ? localData.products.length : 0;
+                servicesCount = localData.services ? localData.services.length : 0;
+            }
+        } catch (e) {
+            console.warn("Error reading LocalStorage for analytics:", e);
+        }
 
         grid.innerHTML = `
             <div class="stat-card">
